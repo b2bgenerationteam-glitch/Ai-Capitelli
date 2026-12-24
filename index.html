@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ai Capitelli, anteprima social</title>
+<meta name="claude:search" content="Demo interattiva di un piano social per una locanda con ristorante e una residenza a Soave. Si guardano esempi di video brevi in un telefono, si scorre una giornata dall'alba alla notte, si aprono i post di esempio, il calendario di 90 giorni e tre opzioni a confronto. Colori pesca, verde bottiglia e senape.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--pesca:#f3bd9b;--verde:#1d3a2f;--senape:#eeb12c;--bianco:#fff;--notte:#101c2c;--tit:Marcellus,"Trajan Pro",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pesca);color:var(--verde);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,60px)}h2{font-size:clamp(32px,4.2vw,50px)}
+p{margin:0;max-width:62ch}img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--senape);outline-offset:3px}
+.in{max-width:1200px;margin:auto;padding:0 24px}
+.fine{font-size:14px;opacity:.85}
+
+/* apertura */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:12px}
+.top img{height:58px;width:auto;mix-blend-mode:multiply;filter:contrast(1.6) brightness(.6)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:14px;padding-bottom:64px}
+.hero p{margin:16px 0 22px}
+.rub{display:grid;border-top:1px solid #1d3a2f55}
+.rub button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-align:left;padding:10px 0;border-bottom:1px solid #1d3a2f55;transition:padding .3s}
+.rub b{font:400 23px/1.15 var(--tit)}
+.rub span{font-size:14px;text-align:right}
+.rub button[aria-pressed=true]{background:var(--verde);color:#fff;padding-inline:16px}
+.rub button:hover{padding-inline:16px}
+
+/* telefono */
+.tel{justify-self:center;width:min(300px,78vw)}
+.sch{position:relative;aspect-ratio:9/17.6;border-radius:42px;border:9px solid #121a17;background:#121a17;overflow:hidden;box-shadow:0 34px 60px -24px #5a2c12aa;color:#fff}
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .45s;overflow:hidden}
+.sc.on{opacity:1}
+.sc img{width:100%;height:100%;object-fit:cover}
+.sc.on img{animation:zoom 4s linear forwards}
+.sc.r img{transform-origin:80% 30%}
+@keyframes zoom{from{transform:scale(1.04)}to{transform:scale(1.22)}}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(#0007,#0000 24%,#0000 45%,#000a)}
+.sc p{position:absolute;z-index:2;left:20px;right:20px;bottom:92px;font:400 31px/1.08 var(--tit);text-wrap:balance}
+.sc.hi p{bottom:auto;top:76px}
+.sc p i{font-style:normal;display:inline-block;opacity:0;transform:translateY(18px)}
+.sc.on p i{animation:su .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .15s)}
+@keyframes su{to{opacity:1;transform:none}}
+.seg{position:absolute;z-index:3;top:18px;left:18px;right:18px;display:flex;gap:4px}
+.seg i{flex:1;height:3px;border-radius:2px;background:#fff6;overflow:hidden}
+.seg i::before{content:"";display:block;height:100%;background:#fff;width:var(--w,0%)}
+.who{position:absolute;z-index:3;top:32px;left:18px;font-size:14px;font-weight:600}
+.cta{position:absolute;z-index:3;left:20px;right:20px;bottom:26px;background:var(--senape);color:#1b1503;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;text-align:center}
+.nav{position:absolute;z-index:4;inset:60px 0 80px;display:grid;grid-template-columns:1fr 1fr}
+.com{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.com button{padding:0 16px;border-radius:22px;border:1px solid var(--verde);font-weight:500}
+.com button[aria-pressed=true]{background:var(--verde);color:#fff}
+
+/* giornata */
+.gior{height:620vh;position:relative}
+.cielo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;background:#d98d6a}
+.sole{position:absolute;width:15vmin;height:15vmin;border-radius:50%;background:#fff3c9;box-shadow:0 0 90px 30px #fff3c988;left:0;top:0;will-change:transform}
+.colli{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:46%}
+.gior .in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:center}
+.ora{font:400 clamp(74px,14vw,176px)/.9 var(--tit);font-variant-numeric:tabular-nums;text-shadow:0 2px 24px #0003}
+.testi{position:relative;height:190px;margin-top:18px}
+.testi div{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:.45s}
+.testi .on{opacity:1;transform:none}
+.testi p{max-width:36ch}.testi h3{font-size:34px;margin-bottom:8px}
+.foto{position:relative;aspect-ratio:1;border-radius:230px 230px 10px 10px;overflow:hidden;box-shadow:0 30px 60px -20px #0008}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .6s,transform 1.6s}
+.foto .on{opacity:1;transform:none}
+
+/* campagna */
+.camp{background:var(--notte);color:#fff;padding:96px 0}
+.camp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.camp h2{font-size:clamp(44px,7vw,92px);color:var(--senape)}
+.camp p{margin-top:20px}
+.passi{display:grid;gap:12px}
+.passi figure{margin:0;position:relative;height:170px;border-radius:10px;overflow:hidden}
+.passi figure:nth-child(2){margin-left:36px;margin-right:-0px}.passi figure:nth-child(3){margin-left:72px}
+.passi img{width:100%;height:100%;object-fit:cover}
+.passi figcaption{position:absolute;inset:auto 0 0;padding:34px 18px 12px;background:linear-gradient(#0000,#000c);font:400 24px/1.1 var(--tit)}
+
+/* profilo */
+.prof{background:#fff;padding:90px 0}
+.prof .t{display:grid;gap:12px;margin-bottom:30px}
+.gri{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gri button{position:relative;aspect-ratio:4/5;overflow:hidden;padding:0;text-align:left;color:#fff}
+.gri img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.gri button:hover img{transform:scale(1.07)}
+.gri b{position:absolute;inset:auto 0 0;padding:60px 14px 14px;font:400 clamp(16px,2vw,25px)/1.08 var(--tit);background:linear-gradient(#0000,#000b)}
+.gri .pieno{background:var(--verde);display:grid;place-items:center;padding:18px;text-align:center}
+.gri .pieno.s{background:var(--senape);color:#1b1503}.gri .pieno.p{background:var(--pesca);color:var(--verde)}
+.gri .pieno em{font:400 clamp(19px,2.7vw,34px)/1.08 var(--tit)}
+dialog{border:0;padding:0;border-radius:16px;max-width:760px;width:calc(100% - 32px);color:var(--verde)}
+dialog::backdrop{background:#0b1512cc}
+dialog .d{display:grid;grid-template-columns:1fr 1.1fr}
+dialog img{width:100%;height:100%;object-fit:cover;min-height:240px}
+dialog .x{padding:26px;display:grid;gap:14px;align-content:start}
+dialog h3{font-size:28px}dialog .x p{white-space:pre-line}
+dialog button{background:var(--verde);color:#fff;border-radius:22px;padding:0 20px;justify-self:start}
+
+/* calendario */
+.cal{background:var(--verde);color:#fff;padding:90px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.tabs button{border:1px solid #fff8;border-radius:24px;padding:0 20px;font-weight:500}
+.tabs [aria-pressed=true]{background:var(--senape);border-color:var(--senape);color:#1b1503}
+.cal ol{list-style:none;margin:0;padding:0;border-top:1px solid #fff4}
+.cal li{display:grid;grid-template-columns:120px 170px minmax(0,1fr);gap:20px;padding:13px 0;border-bottom:1px solid #fff4;align-items:baseline}
+.cal li b{font:400 24px/1 var(--tit)}
+.cal li.k{background:#fff;color:var(--verde);margin-inline:-16px;padding-inline:16px}
+
+/* opzioni */
+.opz{padding:90px 0}
+.opz .g{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:64px;margin-top:34px;align-items:end}
+.opz svg{width:100%;height:auto;display:block}
+.pz{transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.2,1);opacity:.16}
+.pz.on{opacity:1;transform:none!important}
+.scelta{display:flex;flex-wrap:wrap;gap:8px}
+.scelta button{border:1px solid var(--verde);border-radius:28px;padding:6px 24px;font:400 23px/1 var(--tit)}
+.scelta [aria-pressed=true]{background:var(--verde);color:#fff}
+.det h3{font-size:36px;margin:26px 0 14px}
+.det dl{margin:0;border-top:1px solid #1d3a2f66}
+.det dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid #1d3a2f66}
+.det dt{font-weight:600}.det dd{margin:0}
+footer{background:var(--verde);color:#fff;padding:44px 0}
+footer .in{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+
+@media(max-width:820px){
+.hero,.camp .in,.opz .g{grid-template-columns:minmax(0,1fr);gap:34px}
+.hero .tel{order:-1}.top{padding-bottom:4px}.top img{height:46px}
+.hero{display:flex;flex-direction:column}.hero>.tx{display:contents}.hero h1{order:-3}.hero p{order:-2;margin:0}.rub{align-self:stretch}
+.gior .in{grid-template-columns:minmax(0,1fr);gap:18px;align-content:center}
+.foto{order:-1;width:min(62vw,36svh);justify-self:center}.testi{height:170px;margin-top:8px}.testi h3{font-size:27px}
+.gri{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.gri b{padding:40px 8px 8px}
+.camp,.prof,.cal,.opz{padding:64px 0}
+.cal li{grid-template-columns:86px minmax(0,1fr);gap:4px 14px}.cal li span:last-child{grid-column:2}
+.opz .g svg{max-width:210px;margin:auto}
+.det dl div{grid-template-columns:minmax(0,1fr);gap:0}
+dialog .d{grid-template-columns:1fr}dialog img{max-height:38vh}
+.passi figure:nth-child(2){margin-left:16px}.passi figure:nth-child(3){margin-left:32px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in top"><img src="img/logo.png" alt="Ai Capitelli"><span class="fine">Demo di B2B Generation</span></div>
+  <div class="in hero">
+    <div class="tx">
+      <h1>Così racconteremo la Locanda e la Residenza</h1>
+      <p>Scegliete una rubrica e guardatela nel telefono. Abbiamo usato le foto che avete già: con i vostri video sarà ancora più viva.</p>
+      <div class="rub" id="rub"></div>
+    </div>
+    <div class="tel">
+      <div class="sch" id="sch" aria-live="off"></div>
+      <div class="com"><button id="play">Pausa</button><span id="lin" style="display:contents"></span></div>
+    </div>
+  </div>
+</header>
+
+<section class="gior" id="gior" aria-label="Una giornata ai Capitelli">
+  <div class="cielo" id="cielo">
+    <div class="sole" id="sole"></div>
+    <svg class="colli" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <path id="c1" d="M0 190Q200 90 430 150T820 110T1200 170V400H0Z"/>
+      <path id="c2" d="M0 280Q260 180 560 250T1200 230V400H0Z"/>
+    </svg>
+    <div class="in">
+      <div><div class="ora" id="ora">07:00</div><div class="testi" id="testi"></div></div>
+      <div class="foto" id="foto"></div>
+    </div>
+  </div>
+</section>
+
+<section class="camp"><div class="in">
+  <div><h2>Stasera non si guida</h2>
+  <p>La campagna di lancio. Cena al ristorante, un calice di Soave e la camera già pronta: chi viene a cena non deve rimettersi al volante.</p>
+  <p>Fa conoscere le camere a chi cena e il ristorante a chi dorme. Prezzo, giorni e condizioni li decidete voi.</p></div>
+  <div class="passi">
+    <figure><img src="img/cantina.jpg" alt="Sala del ristorante con la parete dei vini" loading="lazy"><figcaption>La cena</figcaption></figure>
+    <figure><img src="img/letto.jpg" alt="Camera della Locanda" loading="lazy"><figcaption>La camera</figcaption></figure>
+    <figure><img src="img/colazione1.jpg" alt="Colazione all'aperto" loading="lazy"><figcaption>La colazione, con calma</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="prof"><div class="in">
+  <div class="t"><h2>Il profilo dopo i primi mesi</h2><p>Toccate un riquadro per leggere il testo che lo accompagna. Sono esempi: prima di pubblicare approvate tutto voi.</p></div>
+  <div class="gri" id="gri"></div>
+</div></section>
+
+<section class="cal"><div class="in">
+  <h2>I primi 90 giorni</h2>
+  <div class="tabs" id="tabs"></div><ol id="lista"></ol>
+  <p class="fine" style="margin-top:18px">Le uscite principali, di esempio. Il calendario completo si fissa insieme ogni mese.</p>
+</div></section>
+
+<section class="opz"><div class="in">
+  <h2>Tre opzioni, come le parti di una colonna</h2>
+  <div class="g">
+    <svg viewBox="0 0 300 480" id="col" role="img" aria-label="Colonna che si completa con l'opzione scelta">
+      <g class="pz" style="transform:translateY(-26px)" fill="#1d3a2f">
+        <path d="M30 20H270V44H30Z"/><path d="M44 50H256L214 128H86Z"/>
+        <g fill="none" stroke="#f3bd9b" stroke-width="4"><path d="M150 122V62M150 122Q118 96 112 60M150 122Q182 96 188 60M150 122Q92 112 74 62M150 122Q208 112 226 62"/></g>
+        <circle cx="52" cy="66" r="19"/><circle cx="248" cy="66" r="19"/>
+        <g fill="none" stroke="#f3bd9b" stroke-width="4"><circle cx="52" cy="66" r="9"/><circle cx="248" cy="66" r="9"/></g>
+        <path d="M82 132H218V144H82Z"/>
+      </g>
+      <g class="pz" style="transform:translateY(-14px)"><path d="M92 150H208L216 400H84Z" fill="#1d3a2f"/><path d="M112 162L107 390M131 162L129 390M150 162V390M169 162L171 390M188 162L193 390" stroke="#f3bd9b" stroke-width="5" stroke-linecap="round"/></g>
+      <g class="pz" fill="#1d3a2f"><rect x="72" y="406" width="156" height="16" rx="8"/><rect x="60" y="427" width="180" height="20" rx="10"/><path d="M40 452H260V478H40Z"/></g>
+    </svg>
+    <div class="det"><div class="scelta" id="scelta"></div><div id="det" aria-live="polite"></div></div>
+  </div>
+</div></section>
+
+<footer><div class="in"><p class="fine">Demo preparata da B2B Generation per Ai Capitelli, Soave. Foto e logo dal sito aicapitelli.com. Contenuti di esempio, non pubblicati sui profili.</p><p class="fine">b2bgeneration.team@gmail.com</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),fermo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ogni scena: foto, [italiano, inglese, tedesco], classi
+const R=[
+["Stasera non si guida","La campagna di lancio",["Chiedi della camera","Ask about a room","Frag nach dem Zimmer"],[
+ ["tavola",["Una cena a Soave.","Dinner in Soave.","Abendessen in Soave."]],
+ ["cantina",["Il vino giusto.","The right wine.","Der richtige Wein."],"r"],
+ ["piatto5",["E nessuno deve guidare.","And nobody has to drive.","Und niemand muss fahren."],"hi"],
+ ["letto",["La camera è già pronta.","Your room is ready.","Das Zimmer ist bereit."]]]],
+["Una giornata ai Capitelli","Il soggiorno in 30 secondi",["Scopri le camere","See the rooms","Zimmer ansehen"],[
+ ["colazione1",["Ore 8. Si comincia bene.","8 am. A good start.","8 Uhr. Ein guter Start."],"hi"],
+ ["castello",["Ore 10. Su al castello.","10 am. Up to the castle.","10 Uhr. Hinauf zur Burg."]],
+ ["terrazza",["Ore 12. Tavolo in terrazza.","Noon. Table on the terrace.","12 Uhr. Tisch auf der Terrasse."],"r"],
+ ["dolce1",["Ore 21. Un dolce si divide. Forse.","9 pm. Dessert to share. Maybe.","21 Uhr. Dessert zum Teilen. Vielleicht."]]]],
+["Due generazioni","Padre e figlio, stessa domanda",["E voi, dove vi sedete?","Where would you sit?","Wo würden Sie sitzen?"],[
+ ["sala",["Qual è il tavolo migliore?","Which is the best table?","Welcher Tisch ist der beste?"]],
+ ["cantina",["Papà: «Vicino ai vini.»","Dad: “Next to the wine.”","Papa: „Beim Wein.“"],"r"],
+ ["terrazza",["Figlio: «In terrazza, sempre.»","Son: “The terrace, always.”","Sohn: „Immer die Terrasse.“"],"hi"]]],
+["Prima del piatto","Dalla cucina, senza svelare tutto",["Prenota un tavolo","Book a table","Tisch reservieren"],[
+ ["mani",["Che cosa stiamo preparando?","What are we making?","Was bereiten wir zu?"],"r"],
+ ["piatto2",["Un indizio.","One clue.","Ein Hinweis."],"hi"],
+ ["piatto4",["Un altro.","Another one.","Noch einer."]],
+ ["vetrata",["La risposta è a tavola.","The answer is at the table.","Die Antwort gibt es am Tisch."]]]],
+["Soave in 48 ore","La guida di chi ci vive",["Salva questa guida","Save this guide","Guide speichern"],[
+ ["castello",["Due giorni a Soave.","Two days in Soave.","Zwei Tage in Soave."],"hi"],
+ ["piatto1",["Giorno 1: mura, castello, pranzo lungo.","Day 1: walls, castle, long lunch.","Tag 1: Mauern, Burg, langes Mittagessen."]],
+ ["cantina",["Giorno 2: vigneti e cantine.","Day 2: vineyards and cellars.","Tag 2: Weinberge und Keller."],"r"],
+ ["camera",["In mezzo, si dorme qui.","In between, sleep here.","Dazwischen: hier schlafen."]]]],
+["Qui per lavoro","La Residenza per chi viaggia",["Chiama la Residenza","Call the Residenza","Residenza anrufen"],[
+ ["camera2",["Domani riunione.","Meeting tomorrow.","Morgen Meeting."]],
+ ["vasca",["Stasera, silenzio.","Tonight, silence.","Heute Abend: Ruhe."],"hi"],
+ ["buffet",["Al mattino, colazione vera.","A proper breakfast.","Morgens ein echtes Frühstück."]],
+ ["mansarda",["E l’autostrada è vicina.","And the motorway is close.","Und die Autobahn ist nah."],"r"]]],
+["Lo chiedono tutti","Domande vere, risposte brevi",["Scrivici la tua domanda","Send us your question","Schreib uns deine Frage"],[
+ ["colazione2",["La colazione è inclusa?","Is breakfast included?","Ist Frühstück inklusive?"],"hi"],
+ ["cappuccino",["Sì. Anche il secondo cappuccino.","Yes. A second cappuccino too.","Ja. Auch der zweite Cappuccino."]],
+ ["saletta",["Si cena la domenica?","Dinner on Sundays?","Abendessen am Sonntag?"],"r"],
+ ["piatto3",["No: la domenica vi aspettiamo a pranzo.","No: on Sundays, come for lunch.","Nein: sonntags gibt es Mittagessen."]]]]];
+let r=0,s=0,l=0,t=0,va=!fermo,ultimo=0,visto=true;const DUR=3200;
+$('rub').innerHTML=R.map((x,i)=>`<button data-i="${i}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('');
+$('lin').innerHTML=['IT','EN','DE'].map((x,i)=>`<button data-l="${i}" aria-label="Sottotitoli ${x}">${x}</button>`).join('');
+const segna=(p,i)=>[...p.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const parole=x=>x.split(' ').map((w,i)=>`<i style="--i:${i}">${w}</i>`).join(' ');
+function monta(){const x=R[r];
+ $('sch').innerHTML=`<div class="seg">${x[3].map(()=>'<i></i>').join('')}</div><div class="who">Ai Capitelli</div>`+x[3].map(c=>`<div class="sc ${c[2]||''}"><img src="img/${c[0]}.jpg" alt=""><p>${parole(c[1][l])}</p></div>`).join('')+`<div class="cta">${x[2][l]}</div><div class="nav"><button aria-label="Scena precedente" data-d="-1"></button><button aria-label="Scena successiva" data-d="1"></button></div>`;
+ segna($('rub'),r);segna($('lin'),l);scena()}
+function scena(){document.querySelectorAll('.sc').forEach((e,i)=>e.classList.toggle('on',i===s));barre()}
+function barre(){document.querySelectorAll('.seg i').forEach((e,i)=>e.style.setProperty('--w',(i<s?100:i>s?0:t/DUR*100)+'%'))}
+function vai(d){t=0;s+=d;const n=R[r][3].length;if(s>=n){s=0;r=(r+1)%R.length;return monta()}if(s<0)s=0;scena()}
+$('rub').onclick=e=>{const b=e.target.closest('button');if(!b)return;r=+b.dataset.i;s=t=0;monta();if(innerWidth<821)$('sch').scrollIntoView({block:'center'})};
+$('lin').onclick=e=>{const b=e.target.closest('button');if(b){l=+b.dataset.l;monta()}};
+$('sch').onclick=e=>{const b=e.target.closest('[data-d]');if(b)vai(+b.dataset.d)};
+const etic=()=>$('play').textContent=va?'Pausa':'Riproduci';
+$('play').onclick=()=>{va=!va;etic()};etic();
+const oss=new IntersectionObserver(e=>visto=e[0].isIntersecting);oss.observe($('sch'));
+(function giro(q){const d=Math.min(q-ultimo||0,100);ultimo=q;if(va&&visto){t+=d;if(t>=DUR)vai(1);else barre()}requestAnimationFrame(giro)})(0);
+monta();
+
+// giornata: ora, titolo, testo, foto, cielo, colli
+const G=[
+[7,"L’alba sui vigneti","Il castello si accende e il paese dorme ancora. È il video che fa venire voglia di partire.","castello","#e59a78","#a95f49","#6d3f36"],
+[8.5,"La colazione","Uova, torte, frutta, cappuccino. Si riprende dall’alto, senza dire niente.","colazione2","#f0b05c","#a8803a","#6b5a24"],
+[12,"Il pranzo in terrazza","I tavoli all’ombra del pergolato e il primo piatto che arriva.","terrazza","#4f9fc4","#5d8b45","#35602f"],
+[16,"La Residenza","Tende aperte, legno chiaro e silenzio, tra un appuntamento e l’altro.","camera","#6da9b8","#7c8b3f","#4c6129"],
+[20,"La cena","Luci calde, la parete dei vini, le mani in cucina.","cantina","#a4493d","#5a2b34","#331c27"],
+[23,"La buonanotte","La macchina resta ferma. La camera è già pronta.","letto","#101c2c","#0c1a20","#081214"]];
+$('testi').innerHTML=G.map(g=>`<div><h3>${g[1]}</h3><p>${g[2]}</p></div>`).join('');
+$('foto').innerHTML=G.map(g=>`<img src="img/${g[3]}.jpg" alt="${g[1]}">`).join('');
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>`rgb(${rgb(a).map((v,i)=>Math.round(v+(rgb(b)[i]-v)*k))})`;
+let prima=-1;
+function giorno(){const b=$('gior').getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),
+ x=p*(G.length-1),i=Math.min(G.length-2,Math.floor(x)),k=x-i,a=G[i],z=G[i+1],h=a[0]+(z[0]-a[0])*k,m=Math.floor(h*4)*15;
+ $('ora').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ $('cielo').style.backgroundColor=mix(a[4],z[4],k);$('c1').style.fill=mix(a[5],z[5],k);$('c2').style.fill=mix(a[6],z[6],k);
+ const w=$('cielo').clientWidth,H=$('cielo').clientHeight,g=Math.min(1,(h-6.5)/13);
+ const pic=w<821;
+ $('sole').style.transform=h<20.5?`translate(${w*(pic?.02+.8*g:.46+.44*g)}px,${H*(pic?.26-.22*Math.sin(Math.PI*g):.6-.55*Math.sin(Math.PI*g))}px)`:`translate(${w*.8}px,${H*(.5-.42*Math.min(1,(h-20.5)/2))}px) scale(.6)`;
+ const n=Math.round(x);if(n!==prima){prima=n;[$('testi'),$('foto')].forEach(c=>[...c.children].forEach((e,j)=>e.classList.toggle('on',j===n)))}}
+addEventListener('scroll',giorno,{passive:true});addEventListener('resize',giorno);giorno();
+
+// profilo
+const P=[
+["castello","Soave in 48 ore","Due giorni, un castello, le mura e un tavolo che vi aspetta.\n\nSalvate questo post: è l’itinerario che consigliamo agli amici. Quale tappa aggiungereste?"],
+["","Stasera non si guida","Voi pensate al vino. Alla strada ci pensiamo domani.\n\nCena al ristorante e camera in Locanda: chiamateci per sapere le date disponibili. 045 768 0758","s"],
+["piatto5","Prima del piatto","Tre indizi: il mare, la padella, la pazienza.\n\nChe piatto è? Scrivetelo nei commenti."],
+["camera","Residenza: si entra","Travi in legno, luce del mattino e nessuna fretta.\n\nPer le camere della Residenza: 045 619 0913"],
+["crostata","Buongiorno","La fetta d’angolo o quella al centro? Le famiglie si dividono su questo."],
+["cantina","Il tavolo di papà","«Vicino ai vini, così si sceglie meglio.»\n\nIl figlio non è d’accordo. La sua risposta arriva domani."],
+["","Qual è il tavolo migliore?","Due generazioni, la stessa domanda.\n\nVotate: vicino ai vini o in terrazza?","p"],
+["terrazza","Il tavolo del figlio","«In terrazza. Sempre.»\n\nE voi da che parte state?"],
+["dolce2","Uno o due cucchiaini?","Domanda seria, da fare prima di ordinare il dolce."],
+["mansarda","Domani riunione","Stasera silenzio. L’autostrada è vicina, ma da qui non sembra."],
+["","Domenica a cena? No. A pranzo sì.","Lo chiedono tutti, quindi lo scriviamo grande: la domenica siamo aperti a pranzo, dalle 12 alle 14.",""],
+["tavola","Un tavolo lungo","Compleanni, anniversari, pranzi senza un motivo. Diteci quanti siete, al resto pensiamo noi."]];
+$('gri').innerHTML=P.map((p,i)=>p[0]?`<button data-i="${i}"><img src="img/${p[0]}.jpg" alt="" loading="lazy"><b>${p[1]}</b></button>`:`<button class="pieno ${p[3]}" data-i="${i}"><em>${p[1]}</em></button>`).join('');
+const dlg=document.body.appendChild(document.createElement('dialog'));
+$('gri').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=P[b.dataset.i];
+ dlg.innerHTML=`<div class="d"><img src="img/${p[0]||'sala'}.jpg" alt=""><div class="x"><h3>${p[1]}</h3><p>${p[2]}</p><button>Chiudi</button></div></div>`;dlg.showModal()};
+dlg.onclick=e=>{if(e.target===dlg||e.target.closest('button'))dlg.close()};
+
+// calendario 2027 (k = data chiave)
+const C=[["Febbraio",[["lun 1","Post","I profili ripartono: chi siamo e dove siamo"],["gio 4","Video","Una giornata ai Capitelli"],["lun 8","Video","Stasera non si guida: parte la campagna"],["sab 13","San Valentino","Cena sabato 13, notte in Locanda, pranzo domenica 14",1],["gio 18","Video","Prima del piatto, primo episodio"],["mar 23","Post","Lo chiedono tutti: colazione, orari, piscina"]]],
+["Marzo",[["gio 4","Video","Soave in 48 ore, anche in inglese"],["mer 10","Video","Qui per lavoro: una notte in Residenza"],["ven 19","Festa del papà","Due generazioni: padre e figlio, stessa domanda",1],["mar 23","Post","Il menu di Pasqua"],["dom 28","Pasqua","Il pranzo raccontato dalla cucina",1],["mer 31","Video","I vigneti si risvegliano"]]],
+["Aprile",[["gio 1","Video","Qui per lavoro: a Verona per la fiera"],["mar 6","Post","Cosa bere con che cosa: guida al Soave"],["dom 11","Vinitaly","Dall’11 al 14 a Verona: dormire in Residenza, cenare in Locanda",1],["lun 19","Video","Prima del piatto, la primavera"],["dom 25","Ponte","Soave in 48 ore, edizione del 25 aprile",1],["ven 30","Riepilogo","Guardiamo insieme cosa ha funzionato"]]]];
+$('tabs').innerHTML=C.map(c=>`<button>${c[0]}</button>`).join('');
+const mese=i=>{segna($('tabs'),i);$('lista').innerHTML=C[i][1].map(x=>`<li${x[3]?' class="k"':''}><b>${x[0]}</b><span>${x[1]}</span><span>${x[2]}</span></li>`).join('')};
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>mese(i));mese(0);
+
+// opzioni
+const O=[["Base","Tornare presenti",["8: 4 video brevi e 4 post","Instagram e Facebook","3 a vostra scelta","«Stasera non si guida»","Materiale girato da voi","Italiano","Riepilogo scritto ogni mese"]],
+["Colonna","Crescere con costanza",["12: 8 video brevi e 4 post","Instagram, Facebook, TikTok e YouTube","Tutte e 6","Lancio e una ogni tre mesi","Una giornata ogni tre mesi","Italiano e inglese","Riepilogo mensile e chiamata ogni tre mesi"]],
+["Capitello","Puntare anche all’estero",["16: 12 video brevi e 4 post","Instagram, Facebook, TikTok e YouTube","Tutte e 6","Lancio e una al mese","Una giornata al mese","Italiano, inglese e tedesco","Riepilogo e chiamata ogni mese, più gestione della pubblicità"]]];
+const V=["Contenuti al mese","Dove","Rubriche","Campagne a tema","Riprese a Soave","Lingue","Confronto"];
+$('scelta').innerHTML=O.map(o=>`<button>${o[0]}</button>`).join('');
+const pz=[...document.querySelectorAll('.pz')].reverse();
+const opz=i=>{segna($('scelta'),i);pz.forEach((e,k)=>e.classList.toggle('on',k<=i));
+ $('det').innerHTML=`<h3>${O[i][1]}</h3><dl>${V.map((v,k)=>`<div><dt>${v}</dt><dd>${O[i][2][k]}</dd></div>`).join('')}</dl><p class="fine" style="margin-top:14px">Il canone lo vediamo insieme all’incontro. Dopo i primi tre mesi si può cambiare opzione.</p>`};
+[...$('scelta').children].forEach((b,i)=>b.onclick=()=>opz(i));opz(1);
+}</script>
+</body>
+</html>
