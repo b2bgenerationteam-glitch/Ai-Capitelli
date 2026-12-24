@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Residenza Ai Capitelli</title>
+<meta name="claude:search" content="Visita 3D della Residenza Ai Capitelli di Soave e della sua Locanda. Si cammina dentro le foto delle camere, si accendono le luci della sera, si costruisce il programma del soggiorno in base all’arrivo e si prepara la richiesta in tre lingue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cantata+One&family=Montserrat:wght@400;500;600&display=swap">
+<style>
+/* Colori e caratteri del sito aicapitelli.com */
+:root{--testo:#4e4e4e;--scuro:#3c3c3c;--oro:#b69757;--orot:#806630;--chiaro:#f3f3f3;--serif:"Cantata One",Georgia,serif;--sans:Montserrat,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--testo);font:16px/1.6 var(--serif);overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font-weight:400}
+h1,h2{text-transform:uppercase;color:var(--scuro);line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,54px)}h2{font-size:clamp(26px,3.2vw,40px)}h3{font-size:23px;line-height:1.2;color:var(--scuro)}
+img{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.in{max-width:1204px;margin:auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--testo);background:#fff;padding:8px 18px;text-decoration:none;color:var(--scuro);transition:background .25s,color .25s}
+.btn:hover,.btn.pieno{background:var(--testo);color:#fff}
+.fine{font:14px/1.5 var(--sans)}
+
+.testa{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:10px 24px;border-bottom:1px solid #e5e5e5;height:86px}
+.testa img{height:58px}
+.testa nav{display:flex;gap:4px 26px;font-size:15px}
+.testa nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.testa nav a:hover,.testa .qui{border-color:var(--testo);color:#000}
+.lingue{justify-self:end;display:flex}
+.lingue button{font:500 14px var(--sans);padding:0 11px;min-width:44px}.lingue [aria-pressed=true]{background:var(--testo);color:#fff}
+
+/* visita */
+.palco{position:relative;height:calc(100vh - 86px);height:calc(100svh - 86px);min-height:540px;overflow:hidden;background:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.piatta{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.via{position:absolute;inset:0 0 auto;text-align:center;padding:4.5vh 20px 0;z-index:4;transition:opacity .5s}
+.via p{margin:8px auto 0;max-width:600px}
+.avvio{position:absolute;z-index:4;left:0;right:0;bottom:7vh;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;transition:opacity .4s}
+.dentro .via,.dentro .avvio{opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.palco:not(.dentro) .ui,.palco:not(.dentro) .segni{visibility:hidden}
+.segni>*{position:absolute;left:0;top:0;will-change:transform;z-index:2}
+.segni>.fuori{visibility:hidden}
+.pt{width:44px;height:44px;margin:-22px;padding:0;border-radius:50%}
+.pt::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff;border:6px solid var(--oro);box-shadow:0 2px 10px #0008;transition:inset .25s}
+.pt:hover::before{inset:7px}.pt.ok::before{background:var(--oro)}
+.porta{transform-origin:0 0;padding:0}
+.porta span{position:absolute;translate:-50% -50%;white-space:nowrap;background:#fff;color:var(--scuro);padding:11px 18px 9px;border-radius:24px 24px 0 0;border-bottom:4px solid var(--oro);box-shadow:0 6px 20px #0005;font-size:15px;transition:.2s}
+.porta:focus-visible{outline:0}.porta:focus-visible span{outline:3px solid var(--oro);outline-offset:3px}
+.porta:hover span{background:var(--oro);color:#1d1604}
+.lamp{width:48px;height:48px;margin:-24px;padding:0;display:none}
+.sera .lamp{display:block}.sera .pt{display:none}
+.lamp::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid #ffd9a0;background:#0007}
+.lamp::after{content:"";position:absolute;inset:18px;border-radius:50%;background:#ffd9a0;opacity:.25;transition:.3s}
+.lamp[aria-pressed=true]::before{background:#ffb75a55}.lamp[aria-pressed=true]::after{opacity:1;box-shadow:0 0 18px 8px #ffc070}
+.ui{position:absolute;inset:0;z-index:5;pointer-events:none;padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between}
+.ui button{pointer-events:auto}
+.alto,.basso{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.basso{align-items:flex-end}
+.nome{background:#fffffff2;padding:14px 20px 12px;max-width:380px}
+.nome p{font:15px/1.45 var(--sans);margin-top:3px}
+.cmd{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.cmd .btn{font-size:15px}
+.tappe{display:flex;gap:7px;overflow-x:auto;padding:8px 4px 4px;scrollbar-width:none;pointer-events:auto}
+.tappe button{flex:none;width:82px;height:62px;padding:0;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 12px #0006;transition:.25s}
+.tappe img{width:100%;height:100%;object-fit:cover}
+.tappe [aria-pressed=true]{border-color:var(--oro);transform:translateY(-5px)}
+.tappe .stacco{margin-left:16px}
+.aiuto{position:absolute;left:50%;translate:-50%;bottom:112px;background:#000a;color:#fff;font:500 14px/1.4 var(--sans);padding:9px 16px;text-align:center;transition:opacity .5s;pointer-events:none;width:max-content;max-width:86%}
+.sch{position:absolute;z-index:6;right:24px;top:50%;width:310px;background:#fff;padding:22px;translate:24px -50%;opacity:0;visibility:hidden;transition:.35s;box-shadow:0 14px 40px #0006}
+.sch.su{opacity:1;translate:0 -50%;visibility:visible}.sch p{margin:8px 0 14px}
+
+/* programma */
+.sez{padding:88px 0}
+.capo{max-width:720px}.capo p{margin-top:12px}
+.prog{display:grid;grid-template-columns:minmax(290px,370px) 1fr;gap:56px;margin-top:40px;align-items:start}
+.scelte{position:sticky;top:20px;display:grid;gap:20px}
+.scelte label,.et{font:500 14px var(--sans);display:grid;gap:7px}
+.scelte input,.scelte select{font:16px var(--sans);height:48px;width:100%;border:1px solid #8d8d8d;background:#fff;color:#222;padding:0 12px;border-radius:0}
+.scelte .due{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.per{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.per button{border:2px solid #cfcfcf;padding:9px 8px;transition:.2s}.per button:hover{border-color:var(--testo)}
+.per [aria-pressed=true]{background:var(--testo);border-color:var(--testo);color:#fff}
+input[type=range]{padding:0!important;border:0!important;accent-color:var(--orot);height:34px!important}
+.ora{font:26px var(--serif);color:var(--scuro)}
+.righe{list-style:none;position:relative}
+.righe::before{content:"";position:absolute;left:83px;top:20px;bottom:50px;width:2px;background:var(--oro)}
+.riga{display:grid;grid-template-columns:62px 1fr;gap:44px;padding:0 0 26px;position:relative;animation:arr .45s both}
+@keyframes arr{from{opacity:0;transform:translateY(14px)}}
+.riga::before{content:"";position:absolute;left:76px;top:17px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--oro)}
+.riga time{font-size:21px;color:var(--scuro);padding-top:9px;text-align:right}
+.car{display:grid;grid-template-columns:150px 1fr;background:var(--chiaro)}
+.car>img{width:100%;height:100%;min-height:128px;max-height:220px;object-fit:cover}
+.car>div{padding:16px 20px}
+.car p{margin-top:5px;font:15px/1.5 var(--sans)}
+.az{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px}
+.az button{padding:0;text-decoration:underline;text-underline-offset:4px;color:var(--orot);font-size:15px}
+.no .car{background:none;outline:1px dashed #999;outline-offset:-1px}.no .car>img{display:none}.no .car{grid-template-columns:1fr}
+.det{grid-column:1/-1;padding:4px 20px 20px}
+.cib{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cib button{position:relative;aspect-ratio:1;padding:0;overflow:hidden}
+.cib img{width:100%;height:100%;object-fit:cover}
+.cib b{position:absolute;inset:auto 0 0;padding:26px 6px 7px;background:linear-gradient(#0000,#000c);color:#fff;font-weight:400;font-size:14px;line-height:1.15}
+.cib [aria-pressed=true]{outline:5px solid var(--oro);outline-offset:-5px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.menu h4{margin:0;font-weight:400;border-bottom:1px solid var(--testo);padding-bottom:6px}
+.menu button{display:block;width:100%;text-align:left;border-bottom:1px solid #d5d5d5;padding:8px 6px;font-size:15px;line-height:1.25}
+.menu [aria-pressed=true]{background:var(--oro);color:#1d1604}
+
+/* richiesta */
+.rich{background:var(--testo);color:#fff}.rich h2,.rich h3{color:#fff}
+.lett{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px;align-items:stretch}
+.foglio{background:#fff;color:var(--testo);padding:26px 28px}.foglio h3{color:var(--scuro);margin-bottom:12px}
+.foglio p{white-space:pre-line}
+.solo{grid-template-columns:minmax(0,720px)}
+.inv{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:26px}
+.inv label{font:500 14px var(--sans);display:grid;gap:6px;flex:1 1 220px;max-width:340px}
+.inv input{font:16px var(--sans);height:48px;border:0;padding:0 12px;color:#222;background:#fff}
+.inv .btn{min-height:48px}
+.dove{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:center}
+.dove img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dove li{list-style:none;padding:10px 0;border-bottom:1px solid #ccc}
+.piede{background:var(--scuro);color:#fff;text-align:center;padding:20px}
+
+@media(max-width:860px){
+.testa{grid-template-columns:auto 1fr;height:64px;padding:6px 14px}.testa img{height:44px;grid-row:1}.testa nav{display:none}.lingue button{padding:0 8px}
+.palco{height:calc(100svh - 64px)}
+.ui{padding:0}.alto{flex-direction:column;gap:0;align-items:stretch}.nome{max-width:none;padding:10px 14px 4px;background:#fff}.nome h3{font-size:20px}.nome p{font-size:14px;line-height:1.35}
+.cmd{background:#fff;padding:6px 14px 10px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;pointer-events:auto}.cmd .btn{font-size:13.5px;padding:5px 8px;white-space:nowrap;flex:none}#indietro:not([hidden])~#guida{display:none}.cmd{gap:6px}
+.basso{background:#fff}.tappe{padding:10px 12px 8px}.tappe button{width:68px;height:52px}.tappe .stacco{margin-left:8px}
+.basso #avanti{display:none}.aiuto{bottom:86px}
+.sch{left:12px;right:12px;width:auto;top:auto;bottom:84px;translate:0 20px;padding:16px 18px}.sch.su{translate:0 0}
+.sez{padding:60px 0}.prog{grid-template-columns:minmax(0,1fr);gap:36px}.scelte{position:static}
+.righe::before{left:6px;top:14px}.riga{grid-template-columns:1fr;gap:4px;padding-left:28px}.riga::before{left:-1px;top:7px}.riga time{text-align:left;padding:0}
+.car{grid-template-columns:104px 1fr}.car>div{padding:12px 14px}.det{padding:4px 12px 14px}
+.cib{grid-template-columns:repeat(2,1fr)}.menu{grid-template-columns:1fr}
+.lett,.dove{grid-template-columns:minmax(0,1fr);gap:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+.solo .testa,.solo .sez,.solo .piede,.solo #guida{display:none!important}.solo .palco{height:100vh;height:100svh}
+@media(min-width:861px){.solo .ui{padding-top:72px}}@media(max-width:860px){.solo .alto{padding-top:60px;background:#fff}}
+</style>
+</head>
+<body>
+<header class="testa">
+  <nav aria-label="Menu"><a href="https://aicapitelli.com/">Home</a><a href="https://aicapitelli.com/locanda/">Locanda</a><a class="qui" href="#visita" aria-current="page">Residenza</a><a href="https://aicapitelli.com/menu/">Menu</a><a href="https://aicapitelli.com/contatti/" data-t="contatti"></a></nav>
+  <img src="img/logo.png" alt="Ai Capitelli">
+  <div class="lingue" id="lingue" role="group" aria-label="Lingua / Language / Sprache"></div>
+</header>
+<main>
+<section class="palco" id="visita">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="via"><h1 data-t="h1"></h1><p data-t="sotto"></p></div>
+  <div class="avvio"><button class="btn pieno" id="entra" data-t="entra"></button><button class="btn" id="guida0" data-t="guida"></button></div>
+  <div class="segni" id="segni"></div>
+  <div class="ui">
+    <div class="alto"><div class="nome" id="nome" aria-live="polite"></div>
+      <div class="cmd"><button class="btn" id="indietro" data-t="indietro" hidden></button><button class="btn" id="sera"></button><button class="btn" id="guida"></button><button class="btn" id="scegli"></button></div></div>
+    <div class="aiuto" id="aiuto"></div>
+    <div class="basso"><div class="tappe" id="tappe"></div><button class="btn" id="avanti" data-t="avanti"></button></div>
+  </div>
+  <div class="sch" id="sch" role="status"></div>
+</section>
+
+<section class="sez" id="programma"><div class="in">
+  <div class="capo"><h2 data-t="ph"></h2><p data-t="pp"></p></div>
+  <div class="prog">
+    <form class="scelte" id="scelte" onsubmit="return false">
+      <div class="et"><span data-t="perche"></span><div class="per" id="per"></div></div>
+      <div class="due"><label><span data-t="arrivo"></span><input type="date" id="da"></label><label><span data-t="partenza"></span><input type="date" id="a"></label></div>
+      <label><span data-t="oraarr"></span><output class="ora" id="orat"></output><input type="range" id="ora" min="840" max="1170" step="30" value="960"></label>
+      <div class="due"><label><span data-t="ospiti"></span><select id="osp"><option>1<option selected>2<option>3<option>4</select></label><label><span data-t="camera"></span><select id="cam"></select></label></div>
+    </form>
+    <ol class="righe" id="righe"></ol>
+  </div>
+</div></section>
+
+<section class="sez rich" id="richiesta"><div class="in">
+  <div class="capo"><h2 data-t="rh"></h2><p id="rp"></p></div>
+  <div class="lett" id="lett"><div class="foglio" id="fl"><h3 data-t="voi"></h3><p id="tl"></p></div><div class="foglio"><h3 id="hi"></h3><p id="ti" lang="it"></p></div></div>
+  <div class="inv"><label><span data-t="nome"></span><input id="nomeo" autocomplete="name"></label><button class="btn" id="invia" data-t="invia"></button><button class="btn" id="condividi" data-t="condividi"></button></div>
+  <p class="fine" id="esito" role="status" style="margin-top:14px;min-height:42px"></p>
+</div></section>
+
+<section class="sez"><div class="in dove">
+  <img src="img/castello.jpg" alt="" loading="lazy">
+  <div><h2 data-t="dove"></h2><ul style="margin-top:16px"><li>Via Covergnino 15, Soave (VR)</li><li data-t="d1"></li><li data-t="d2"></li><li data-t="d3"></li><li><a href="tel:+390456190913">045 619 0913</a></li></ul>
+  <a class="btn" style="margin-top:22px" href="https://maps.app.goo.gl/KWHtfGzkGY37UmW67" data-t="mappa"></a></div>
+</div></section>
+</main>
+<footer class="piede fine" data-t="piede"></footer>
+<script>{
+const $=i=>document.getElementById(i),lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,ATT=ms=>new Promise(r=>setTimeout(r,ms));
+// VISITA 3D: ogni foto è una superficie con profondità, vista da una camera che si muove davvero
+const F=.9,GN=150,cv=$('gl'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:false});
+const VS=`#version 300 es
+in vec2 q;uniform sampler2D uD;uniform float uA;uniform vec3 uC;uniform vec2 uP,uS;out vec2 vU;out vec3 vW,vN;
+vec3 mondo(vec2 u){float z=1./texture(uD,clamp(u,0.,1.)).r;return vec3((u.x-.5)*uA*z,(.5-u.y)*z,-${F}*z);}
+void main(){vU=q*1.24-.12;vW=mondo(vU);float e=.012;vN=normalize(cross(mondo(vU+vec2(0,e))-mondo(vU-vec2(0,e)),mondo(vU+vec2(e,0))-mondo(vU-vec2(e,0))));
+float d=-vW.z-uC.z;vec2 s=${F}*(vW.xy-uC.xy);gl_Position=vec4((s-uP*d)*uS,(d-.03)*1.004-.03,d);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 vU;in vec3 vW,vN;out vec4 o;
+uniform sampler2D uT,uD;uniform float uN,uTm,uAr,uWa;uniform vec3 uL[4],uH,uR[6];uniform vec4 uLi;uniform vec2 uV,uAc;uniform float uHv;
+float arco(vec2 p,vec2 r){return p.y>0.?length(p)-r.x:max(abs(p.x)-r.x,-p.y-r.y);}
+void main(){
+ float bordo=0.;
+ if(uAr<1.){vec2 p=(gl_FragCoord.xy-uAc*uV)/uV.y;float e=uAr*uAr;vec2 r=vec2(.02+e*2.6*max(1.,uV.x/uV.y),.05+e*6.);float d=arco(p,r);if(d>0.)discard;bordo=smoothstep(-.012,-.006,d)*(1.-smoothstep(.75,1.,uAr));}
+ vec2 u=vU;float m=texture(uD,clamp(u,0.,1.)).g*uWa,lu=0.;
+ if(m>.01){vec2 w=vW.xz*5.;vec2 g=vec2(sin(w.x*3.1+w.y*1.7+uTm*1.3)+sin(w.x*-1.9+w.y*4.3+uTm*.9),sin(w.x*2.3-w.y*3.7+uTm*1.1)+sin(w.y*5.1+w.x*.7-uTm*1.5))*.055;
+  for(int i=0;i<6;i++){float t=uTm-uR[i].z;if(t<0.||t>4.)continue;vec2 k=vW.xz-uR[i].xy;float r=length(k),f=r-t*.55;g+=normalize(k+1e-4)*sin(f*34.)*exp(-f*f*50.)*exp(-t*1.1)*1.5;}
+  u+=g*.0075*m;lu=max(0.,g.x*.7+g.y)*m;}
+ vec3 c=texture(uT,u).rgb;c+=lu*.16;
+ if(uN>0.){vec3 a=c*c,n=normalize(vN);vec3 l=vec3(0);
+  for(int i=0;i<4;i++){vec3 k=uL[i]-vW;float r=length(k);float f=uLi[i]*(.62+.38*dot(n,k/r))/(.35+r*r*3.2);l+=vec3(1.,.66,.34)*f*.62;l+=vec3(1.,.8,.5)*uLi[i]*exp(-r*r*70.)*1.6;}
+  vec3 k=uH-vW;float r=length(k);l+=vec3(1.,.72,.42)*uHv*(.6+.4*dot(n,k/max(r,.01)))/(1.+r*r*8.)*.55;
+  vec3 s=sqrt(1.-exp(-a*(vec3(.05,.06,.12)+l)*1.35));c=mix(c,s,uN);}
+ float h=distance(vW,uH)/-uH.z;c=mix(c,vec3(1.,.93,.76),uHv*(1.-smoothstep(.0022,.005,abs(h-.034)))*.85*(1.-uN*.5));
+ c=mix(c,vec3(.714,.592,.341),bordo);o=vec4(c,1);}`;
+let prg,U={},SC=[],ok3d=!!gl;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x}
+if(ok3d)try{prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prg);gl.useProgram(prg);
+ for(let i=0,n=gl.getProgramParameter(prg,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(prg,i).name;U[a.replace('[0]','')]=gl.getUniformLocation(prg,a)}
+ const v=[],ix=[];for(let j=0;j<=GN;j++)for(let i=0;i<=GN;i++)v.push(i/GN,j/GN);for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){const a=j*(GN+1)+i,b=a+GN+1;ix.push(a,b,a+1,a+1,b,b+1)}
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);const q=gl.getAttribLocation(prg,'q');gl.enableVertexAttribArray(q);gl.vertexAttribPointer(q,2,gl.FLOAT,false,0,0);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.uniform1i(U.uT,0);gl.uniform1i(U.uD,1);gl.clearColor(1,1,1,1)}catch(e){ok3d=false;console.warn(e)}
+const foto=s=>new Promise((r,j)=>{const m=new Image;m.onload=()=>r(m);m.onerror=j;m.src=s});
+const cache={};
+function carica(n){return cache[n]??=(async()=>{const[m,d]=await Promise.all([foto(`img/${n}.jpg`),foto(`img/prof_${n}.png`)]);
+ const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(d,0,0);const b=x.getImageData(0,0,256,256).data,z=new Float32Array(65536),f=new Float32Array(131072);
+ for(let i=0;i<65536;i++){z[i]=(b[i*4]*256+b[i*4+1])/65535;f[i*2]=z[i];f[i*2+1]=b[i*4+2]/255}
+ const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.MIRRORED_REPEAT);
+ const e=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,e);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG16F,256,256,0,gl.RG,gl.FLOAT,f);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ return{n,t,e,z,a:m.width/m.height,w:f}})()}
+const punto=(s,u,v)=>{const i=Math.round(lim(v)*255)*256+Math.round(lim(u)*255),z=1/s.z[i];return[(u-.5)*s.a*z,(.5-v)*z,-F*z]};
+
+// Ogni testo: [italiano, inglese, tedesco]
+let L=0;const t=a=>Array.isArray(a)?a[L]:a;
+const T={
+contatti:["Contatti","Contact","Kontakt"],
+h1:["Residenza ai Capitelli","Residenza ai Capitelli","Residenza ai Capitelli"],
+sotto:["Camere, colazione e piscina alle porte di Soave.","Rooms, breakfast and a pool just outside Soave.","Zimmer, Frühstück und Pool am Rande von Soave."],
+entra:["Entrate nella Residenza","Step inside","Eintreten"],
+guida:["Visita guidata","Guided tour","Geführter Rundgang"],ferma:["Ferma la visita","Stop the tour","Rundgang beenden"],
+indietro:["Torna indietro","Step back","Zurück"],avanti:["Prossimo ambiente","Next space","Nächster Raum"],
+sera:["Vedi di sera","See it at night","Bei Abend ansehen"],giorno:["Vedi di giorno","See it by day","Bei Tag ansehen"],
+scegli:["Scegli questa camera","Choose this room","Dieses Zimmer wählen"],scelta:["Camera scelta","Room chosen","Zimmer gewählt"],prenota:["Vai al programma","Go to your plan","Zum Programm"],
+aiuto:["Toccate un punto qualsiasi per avvicinarvi. Trascinate per guardare intorno.","Tap anywhere to walk closer. Drag to look around.","Tippen Sie auf eine Stelle, um näher zu gehen. Ziehen Sie, um sich umzusehen."],
+aiutoP:["Toccate l’acqua. Trascinate per guardare intorno.","Touch the water. Drag to look around.","Berühren Sie das Wasser. Ziehen Sie, um sich umzusehen."],
+aiutoS:["Toccate i punti luce per accendere e spegnere.","Tap the lights to switch them on and off.","Tippen Sie auf die Lichter, um sie ein- und auszuschalten."],
+chiudi:["Chiudi","Close","Schließen"],
+ph:["Il programma del vostro soggiorno","Plan your stay","Ihr Aufenthalt, geplant"],
+pp:["Indicate quando arrivate e perché venite. Il programma si adatta agli orari della Residenza e del ristorante, e voi togliete quello che non serve.","Tell us when you arrive and why you are coming. The plan follows the opening hours of the Residenza and the restaurant, and you remove what you do not need.","Sagen Sie uns, wann und warum Sie kommen. Das Programm richtet sich nach den Zeiten von Residenza und Restaurant. Was Sie nicht brauchen, entfernen Sie."],
+perche:["Perché venite a Soave","Why are you coming to Soave","Anlass Ihrer Reise"],arrivo:["Arrivo","Arrival","Anreise"],partenza:["Partenza","Departure","Abreise"],oraarr:["Ora di arrivo","Arrival time","Ankunftszeit"],ospiti:["Ospiti","Guests","Gäste"],camera:["Camera","Room","Zimmer"],
+rh:["La vostra richiesta è già scritta","Your request is ready","Ihre Anfrage ist fertig"],
+rp:["Riassume le scelte fatte qui sopra.","You read it in English, the Residenza receives it in Italian.","Sie lesen sie auf Deutsch, die Residenza erhält sie auf Italienisch."],
+voi:["","What you read","Ihre Fassung"],arriva:["Il messaggio per la Residenza","What the Residenza receives","Das erhält die Residenza"],
+nome:["Il vostro nome","Your name","Ihr Name"],invia:["Chiedi disponibilità","Check availability","Verfügbarkeit anfragen"],condividi:["Manda il programma a chi viaggia con voi","Share the plan with your travel companion","Programm mit Mitreisenden teilen"],
+manca:["Scegliete la data di arrivo, qui sopra nel programma.","Please choose an arrival date in the plan above.","Bitte wählen Sie oben im Programm ein Anreisedatum."],
+demo:["Richiesta pronta. Questa è una demo e non invia nulla: nel sito vero il messaggio arriva alla Residenza.","Request ready. This is a demo and sends nothing: on the real site the message goes to the Residenza.","Anfrage bereit. Dies ist eine Demo und sendet nichts: Auf der echten Website geht die Nachricht an die Residenza."],
+copiato:["Link copiato: chi lo apre vede lo stesso programma.","Link copied: whoever opens it sees the same plan.","Link kopiert: Wer ihn öffnet, sieht dasselbe Programm."],
+dove:["Dove siamo","Where we are","So finden Sie uns"],d1:["A pochi minuti dall’uscita dell’autostrada, tra Verona e Vicenza","A few minutes from the motorway exit, between Verona and Vicenza","Wenige Minuten von der Autobahnausfahrt, zwischen Verona und Vicenza"],d2:["Check-in entro le 19:30, check-out entro le 11:00","Check-in by 19:30, check-out by 11:00","Check-in bis 19:30 Uhr, Check-out bis 11:00 Uhr"],d3:["Wi-Fi gratuito","Free Wi-Fi","Kostenloses WLAN"],mappa:["Apri la mappa","Open the map","Karte öffnen"],
+piede:["Demo di B2B Generation per Ai Capitelli. Foto, logo e stile da aicapitelli.com; alcune foto sono ingrandite. Nomi delle stanze provvisori, passaggi tra gli ambienti illustrativi.","Demo by B2B Generation for Ai Capitelli. Photos, logo and style from aicapitelli.com; some photos are enlarged. Room names are provisional and the passages between spaces are illustrative.","Demo von B2B Generation für Ai Capitelli. Fotos, Logo und Stil von aicapitelli.com; einige Fotos wurden vergrößert. Zimmernamen vorläufig, Übergänge zwischen den Räumen nur zur Veranschaulichung."]};
+// Ambienti: foto, nome, testo, camera prenotabile, dettagli [x%,y%,titolo,testo], luci [x%,y%], porte [x%,y%,ambiente]
+const S=[
+{f:"piscina_giorno",fn:"piscina_notte",n:["La piscina","The pool","Der Pool"],d:["Un dehors riservato, accanto al muro di pietra.","A private courtyard beside the old stone wall.","Ein geschützter Hof neben der alten Steinmauer."],c:[[80,45,["Il muro di pietra","The stone wall","Die Steinmauer"],["Chiude il cortile su un lato e lo ripara dalla strada.","It closes one side of the courtyard.","Sie schließt den Hof auf einer Seite ab."]],[59,62,["I pannelli a fiori","The flower panels","Die Blumenpaneele"],["Metallo traforato. Di sera sono illuminati.","Cut metal, lit in the evening.","Durchbrochenes Metall, abends beleuchtet."]]],l:[],p:[[38,59,1],[13,52,3]]},
+{f:"cappa",n:["La colazione","Breakfast","Das Frühstück"],d:["Il bancone dove al mattino trovate torte, frutta e uova.","The counter where cakes, fruit and eggs are served in the morning.","Die Theke, an der morgens Kuchen, Obst und Eier bereitstehen."],c:[[32,28,["Il castello di Soave","Soave castle","Die Burg von Soave"],["Stampato sulla cappa della cucina. Quello vero è in paese.","Printed on the kitchen hood. The real one is in the village.","Auf der Dunstabzugshaube gedruckt. Die echte steht im Ort."]],[62,52,["Il bancone","The counter","Die Theke"],["Nel programma qui sotto potete già indicare cosa vi piace.","In the plan below you can already say what you like.","Im Programm unten können Sie schon angeben, was Sie mögen."]]],l:[[92,17],[62,42],[96,60],[12,3]],p:[[4,50,2],[92,42,0]]},
+{f:"cantina_vetro",n:["La cantina","The wine room","Der Weinraum"],d:["Una stanza di vetro con le bottiglie in vista.","A glass room with the bottles on display.","Ein Raum aus Glas, die Flaschen stehen offen im Regal."],c:[[80,40,["Le bottiglie","The bottles","Die Flaschen"],["Scaffali a parete, dal pavimento al soffitto.","Wall racks from floor to ceiling.","Wandregale vom Boden bis zur Decke."]],[56,52,["Le porte in vetro","The glass doors","Die Glastüren"],["Scorrevoli, con maniglie a tutta altezza.","Sliding, with full-height handles.","Schiebetüren mit hohen Griffen."]]],l:[[77,12],[63,24],[91,17],[17,19]],p:[[4,50,0],[26,48,3],[70,62,9]]},
+{f:"orchidea",z:.16,n:["Camera senape","Mustard room","Senfgelbes Zimmer"],d:["Testata imbottita, parquet e travi a vista.","Padded headboard, wooden floor and exposed beams.","Gepolstertes Kopfteil, Parkett und sichtbare Balken."],b:1,c:[[86,57,["La testata","The headboard","Das Kopfteil"],["Imbottita, color senape, larga quanto il letto.","Padded, mustard yellow, as wide as the bed.","Gepolstert, senfgelb, so breit wie das Bett."]],[27,64,["La scrivania","The desk","Der Schreibtisch"],["Accanto alla finestra, con la sua sedia.","Next to the window, with a chair.","Neben dem Fenster, mit Stuhl."]],[57,45,["Il guardaroba","The wardrobe","Die Garderobe"],["Aperto, con ripiani e tenda.","Open, with shelves and a curtain.","Offen, mit Regalen und Vorhang."]]],l:[[75,47],[62,86],[34,57]],p:[[46,49,6],[27,42,4]]},
+{f:"portafinestra",n:["Camera con portafinestra","Room with garden door","Zimmer mit Fenstertür"],d:["Si esce all’esterno direttamente dalla camera.","You can step outside straight from the room.","Vom Zimmer geht es direkt ins Freie."],b:1,c:[[48,82,["Le luci sotto il letto","The lights under the bed","Licht unter dem Bett"],["Restano basse: utili per muoversi di notte.","Low lights, useful for moving around at night.","Niedriges Licht, praktisch in der Nacht."]],[78,56,["Il letto","The bed","Das Bett"],["Matrimoniale, con prese su entrambi i lati.","Double, with sockets on both sides.","Doppelbett mit Steckdosen auf beiden Seiten."]]],l:[[48,80],[70,92],[75,50]],p:[[21,50,0],[98,50,5]]},
+{f:"mansarda",n:["Camera in mansarda","Attic room","Zimmer im Dachgeschoss"],d:["Ampia, con tavolo da lavoro e poltrone in pelle.","Spacious, with a work table and leather armchairs.","Geräumig, mit Arbeitstisch und Ledersesseln."],b:1,c:[[73,78,["Le poltrone","The armchairs","Die Sessel"],["Due, color cuoio, separate dalla zona letto.","Two, tan leather, away from the bed.","Zwei, cognacfarben, getrennt vom Bettbereich."]],[47,62,["Il tavolo","The table","Der Tisch"],["Due sedie e lo spazio per il computer.","Two chairs and space for a laptop.","Zwei Stühle und Platz für den Laptop."]],[20,60,["La zona letto","The sleeping area","Der Schlafbereich"],["Dietro il mobile a giorno, sotto le finestre.","Behind the open shelves, under the windows.","Hinter dem offenen Regal, unter den Fenstern."]]],l:[[64,46],[33,49],[52,60]],p:[[58,62,6],[67,44,7]]},
+{f:"bagno",n:["Bagno con vasca","Bathroom with tub","Bad mit Wanne"],d:["Vasca, doccia e rivestimento effetto pietra.","Bathtub, shower and stone-effect walls.","Badewanne, Dusche und Wände in Steinoptik."],c:[[29,66,["La vasca","The bathtub","Die Badewanne"],["Ovale, a centro stanza, sotto la finestra.","Oval, freestanding, under the window.","Oval, freistehend, unter dem Fenster."]],[91,16,["La doccia","The shower","Die Dusche"],["Separata, con soffione largo.","Separate, with a wide shower head.","Separat, mit großem Duschkopf."]]],l:[[3,42],[95,40],[30,56]],p:[[60,50,5],[8,55,8]]},
+{f:"dueletti",n:["Camera a due letti","Twin room","Zweibettzimmer"],d:["Letti separati, per amici o colleghi.","Separate beds, for friends or colleagues.","Getrennte Betten, für Freunde oder Kollegen."],b:1,c:[[30,68,["I letti","The beds","Die Betten"],["Due singoli sotto la stessa testata.","Two singles under one headboard.","Zwei Einzelbetten mit gemeinsamem Kopfteil."]],[94,47,["I quadri","The pictures","Die Bilder"],["Una stampa incorniciata accanto alla porta.","A framed print next to the door.","Ein gerahmter Druck neben der Tür."]]],l:[[30,86],[53,78],[46,54]],p:[[76,54,6],[3,60,8]]},
+{f:"ambrata",n:["Camera ambra","Amber room","Bernsteinzimmer"],d:["Luce calda sopra la testata, bagno in camera.","Warm light above the headboard, en-suite bathroom.","Warmes Licht über dem Kopfteil, Bad im Zimmer."],b:1,c:[[22,48,["La testata","The headboard","Das Kopfteil"],["Color cuoio, con la luce nascosta dietro.","Tan, with hidden lighting behind it.","Cognacfarben, mit verstecktem Licht dahinter."]],[90,54,["Il bagno in camera","The en-suite","Das Bad"],["Dietro la porta scorrevole.","Behind the sliding door.","Hinter der Schiebetür."]]],l:[[22,36],[48,88],[19,94],[95,30]],p:[[86,68,6],[60,45,9]]},
+{f:"sala_vini",z:.17,n:["Ristorante: sala dei vini","Restaurant: wine room","Restaurant: Weinsaal"],d:["Siete alla Locanda, il ristorante della famiglia a Soave.","You are at the Locanda, the family’s restaurant in Soave.","Sie sind in der Locanda, dem Restaurant der Familie in Soave."],s:1,c:[[85,55,["I vini","The wines","Die Weine"],["Selezionati dalle cantine di Soave.","Selected from the wineries of Soave.","Ausgewählt bei den Weingütern von Soave."]],[33,80,["I tavoli","The tables","Die Tische"],["È consigliata la prenotazione.","Booking is recommended.","Reservierung empfohlen."]]],l:[[45,20],[63,30],[33,31],[78,58]],p:[[50,52,10],[40,55,0]]},
+{f:"terrazza",n:["Ristorante: terrazza","Restaurant: terrace","Restaurant: Terrasse"],d:["Coperta, circondata dal verde.","Covered and surrounded by greenery.","Überdacht und von Grün umgeben."],c:[[33,68,["Il tavolo","The table","Der Tisch"],["All’aperto anche se piove, grazie alla copertura.","Outdoors even in the rain, thanks to the roof.","Dank Überdachung auch bei Regen draußen."]],[33,40,["Gli ulivi","The olive trees","Die Olivenbäume"],["Lungo la siepe che chiude la terrazza.","Along the hedge around the terrace.","Entlang der Hecke um die Terrasse."]]],l:[[20,58],[49,67],[55,48],[31,66]],p:[[56,42,9],[88,46,0]]}];
+const MOT=[["coppia",["In coppia","As a couple","Zu zweit"],4],["lavoro",["Per lavoro","On business","Geschäftlich"],5],["vino",["Per il vino","For the wine","Wegen des Weins"],8],["amici",["Con amici","With friends","Mit Freunden"],7]];
+const R={
+arr:[["Arrivo in Residenza","Arrival at the Residenza","Ankunft in der Residenza"],["Via Covergnino 15. Il check-in è entro le 19:30.","Via Covergnino 15. Check-in is by 19:30.","Via Covergnino 15. Check-in bis 19:30 Uhr."]],
+cam:[["La vostra camera","Your room","Ihr Zimmer"]],
+pis:[["Piscina","Pool","Pool"],["L’apertura dipende dalla stagione: la Residenza ve la conferma.","Opening depends on the season: the Residenza will confirm.","Die Öffnung hängt von der Saison ab: Die Residenza bestätigt sie."]],
+lav:[["Tempo per lavorare","Time to work","Zeit zum Arbeiten"],["In camera avete il Wi-Fi gratuito e un tavolo.","Your room has free Wi-Fi and a table.","Im Zimmer gibt es kostenloses WLAN und einen Tisch."]],
+soa:[["Passeggiata a Soave","A walk in Soave","Spaziergang durch Soave"],["Il centro dentro le mura e il castello.","The walled centre and the castle.","Die ummauerte Altstadt und die Burg."]],
+cen:[["Cena alla Locanda","Dinner at the Locanda","Abendessen in der Locanda"],["Cucina veneta e vini di Soave. La cucina è aperta dalle 19:00 alle 22:00.","Venetian cooking and Soave wines. Open from 19:00 to 22:00.","Venetische Küche und Weine aus Soave. Geöffnet von 19:00 bis 22:00 Uhr."]],
+chi:[["La domenica sera la Locanda è chiusa","The Locanda is closed on Sunday evening","Sonntagabend ist die Locanda geschlossen"],["Potete pranzare da noi, dalle 12:00 alle 14:00, prima del check-in.","You can have lunch there before check-in, from 12:00 to 14:00.","Vor dem Check-in können Sie dort zu Mittag essen, von 12:00 bis 14:00 Uhr."]],
+col:[["Colazione","Breakfast","Frühstück"],["Dite in anticipo che cosa vi piace. L’orario si concorda con la Residenza.","Tell us in advance what you like. The time is agreed with the Residenza.","Sagen Sie vorab, was Sie mögen. Die Uhrzeit vereinbaren Sie mit der Residenza."]],
+out:[["Check-out","Check-out","Check-out"],["Entro le 11:00. L’autostrada è a pochi minuti.","By 11:00. The motorway is a few minutes away.","Bis 11:00 Uhr. Die Autobahn ist wenige Minuten entfernt."]],
+can:[["Visita in cantina","Winery visit","Besuch im Weingut"],["Vi suggeriamo una cantina di Soave. Disponibilità da confermare.","We can suggest a winery in Soave. Subject to availability.","Wir empfehlen ein Weingut in Soave. Verfügbarkeit auf Anfrage."]],
+pra:[["Pranzo alla Locanda","Lunch at the Locanda","Mittagessen in der Locanda"],["Dalle 12:00 alle 14:00, prima di ripartire.","From 12:00 to 14:00, before you leave.","Von 12:00 bis 14:00 Uhr, vor der Abreise."]]};
+const A={togli:["Togli","Remove","Entfernen"],metti:["Aggiungi","Add","Hinzufügen"],piatti:["Scegli i piatti","Choose dishes","Gerichte wählen"],cosa:["Scegli che cosa trovare","Choose what you like","Auswahl treffen"],vedi:["Entra e guardala","Step in and look","Hineingehen"],vediS:["Entra in sala","Step into the dining room","In den Saal gehen"],cons:["Ve la consigliamo per il motivo del viaggio. Potete cambiarla.","Our suggestion for your kind of trip. You can change it.","Unsere Empfehlung für Ihre Reise. Sie können sie ändern."]};
+const C=[["uova",["Uova in padella","Fried eggs","Spiegeleier"]],["miele",["Miele dal favo","Honeycomb","Wabenhonig"]],["crostata",["Crostata","Jam tart","Marmeladentarte"]],["torte",["Torte","Cakes","Kuchen"]],["frutta",["Frutta fresca","Fresh fruit","Frisches Obst"]],["formaggi",["Formaggi","Cheese","Käse"]],["cornetto",["Croissant","Croissant","Croissant"]],["cappuccino",["Cappuccino","Cappuccino","Cappuccino"]]];
+const M=[[["Primi","First courses","Vorspeisen"],[["Risotto all’Amarone","Amarone risotto","Amarone-Risotto"],["Bigolo all’anitra","Bigoli pasta with duck","Bigoli mit Ente"],["Gnocchi di rapa rossa","Beetroot gnocchi","Rote-Bete-Gnocchi"],["Fettuccine con porcini e mirtilli","Fettuccine with porcini and blueberries","Fettuccine mit Steinpilzen und Heidelbeeren"]]],[["Secondi","Main courses","Hauptgerichte"],[["Baccalà alla vicentina","Vicenza-style salt cod","Stockfisch nach Vicentiner Art"],["Guancetta di maialino","Pork cheek","Schweinebäckchen"],["Fegato di vitellone alla veneziana","Venetian-style liver","Leber nach venezianischer Art"],["Tagliata di manzo","Sliced beef","Rindertagliata"]]],[["Dolci","Desserts","Desserts"],[["Tiramisù","Tiramisù","Tiramisu"],["Sbrisolona","Sbrisolona almond crumble","Sbrisolona-Mandelkuchen"],["Crema catalana","Crema catalana","Crema catalana"],["Gelato artigianale","Homemade ice cream","Hausgemachtes Eis"]]]];
+
+const SOLO=new URLSearchParams(location.search),solo=SOLO.has('s')?lim(parseInt(SOLO.get('s'))||0,0,S.length-1):null;
+// VISITA
+let k=0,scelta=-1,notte=false,dentro=false,aperto=-1,passo=null,trans=null,ora0=performance.now(),nN=0,arcoI=0,arcoT=0,giro=0;
+const pal=$('visita'),seg=$('segni'),cam={x:0,y:0,t:.05},pan={x:0,y:0},tp={x:0,y:0},mus={x:0,y:0},onde=[],hov={p:[0,0,-1],v:0,t:0},luci=[0,0,0,0],lon=[0,0,0,0];
+let A3=null,B3=null,segni=[];
+const mob=()=>innerWidth<861,file=(i=k)=>notte&&S[i].fn?S[i].fn:S[i].f;
+function vista(s){const w=pal.clientWidth,h=pal.clientHeight,r=w/h,hh=Math.min(.5,s.a/2/r)/1.1;return{w,h,hh,hw:hh*r,mx:Math.max(0,s.a/2/1.03-hh*r),my:Math.max(0,.5/1.03-hh)}}
+const proj=(p,c,q,v)=>{const d=-p[2]-c.t;return[(F*(p[0]-c.x)/d-q.x)/v.hw,(F*(p[1]-c.y)/d-q.y)/v.hh,d]};
+function cerca(cx,cy){const r=pal.getBoundingClientRect(),v=vista(A3),nx=(cx-r.left)/r.width*2-1,ny=1-(cy-r.top)/r.height*2;let b=null,m=1e9;for(let j=1;j<110;j++)for(let i=1;i<110;i++){const p=punto(A3,i/110,j/110),q=proj(p,cam,pan,v);if(q[2]<.08)continue;const e=Math.hypot((q[0]-nx)*v.hw/v.hh,q[1]-ny);const c=e<.03?q[2]*.02+e:e+1;if(c<m){m=c;b=[p,i/110,j/110]}}return b}
+function vai(p,s){passo={p,s};$('indietro').hidden=false}
+function torna(){passo=null;$('indietro').hidden=true;chiudi()}
+function mettiSegni(){const s=S[k];seg.innerHTML='';segni=[];const add=(cl,x,y,h,f,lab)=>{const b=document.createElement('button');b.className=cl+' fuori';b.innerHTML=h;if(lab)b.setAttribute('aria-label',lab);b.onclick=e=>{e.stopPropagation();fermaGuida();f(b)};seg.append(b);const o={b,p:punto(A3,x/100,y/100)};segni.push(o);return o};
+ const F0=file()===s.f;if(F0)s.c.forEach((c,i)=>add('pt',c[0],c[1],'',()=>apri(i),t(c[2])));
+ s.p.forEach(q=>{let[x,y,n]=q;if(!F0){x=n===1?33:57;y=57}add('porta',x,y,`<span>${t(S[n].n).replace(/^.*: /,'').replace(/^./,c=>c.toUpperCase())}</span>`,()=>entra(n,punto(A3,x/100,y/100)))});
+ if(F0)s.l.forEach((l,i)=>{const o=add('lamp',l[0],l[1],'',b=>{lon[i]=lon[i]?0:1;b.setAttribute('aria-pressed',!!lon[i])},t(["Luce","Light","Licht"])+' '+(i+1));o.l=i;o.b.setAttribute('aria-pressed',!!lon[i])})}
+function accendi(){lon.fill(0);if(!notte)return;const q=k;S[k].l.forEach((_,i)=>setTimeout(()=>{if(q===k&&notte){lon[i]=1;segni.filter(o=>o.l===i).forEach(o=>o.b.setAttribute('aria-pressed','true'))}},500+i*450))}
+function panDi(p,s,v){const d=-p[2]*(1-s);return{x:F*p[0]/-p[2]+(mob()?0:.1*v.hw),y:F*p[1]/-p[2]-(mob()?.25*v.hh:0)}}
+async function entra(n,da){n=(n+S.length)%S.length;if(trans)return;if(!dentro)avvia();
+ const nome=file(n);if(A3&&nome===A3.n&&n===k)return torna();chiudi();
+ if(!ok3d){k=n;scriviUI();piatta();return}
+ trans={v:0,p:da||null};let q;try{q=await carica(nome)}catch(e){trans=null;return}
+ if(da)passo={p:da,s:.5};B3=q;trans.t0=performance.now();trans.n=n;trans.c=da;if(n!==k){lon.fill(0)}seg.style.visibility='hidden'}
+function finisci(){const n=trans.n;A3=B3;B3=null;trans=null;k=n;passo=null;cam.x=cam.y=0;cam.t=.05;const v=vista(A3),c=A3.n===S[k].f?S[k].c[0]:[30];pan.x=tp.x=mob()?lim((c[0]/100-.5)*A3.a,-v.mx,v.mx):0;pan.y=tp.y=0;$('indietro').hidden=true;luci.fill(0);seg.style.visibility='';mettiSegni();accendi();scriviUI();S[k].p.forEach(p=>carica(file(p[2])));carica(file((k+1)%S.length))}
+function apri(i){aperto=i;const c=S[k].c[i];if(ok3d){vai(punto(A3,c[0]/100,c[1]/100),S[k].z||.3)}segni[i]?.b.classList.add('ok');$('sch').innerHTML=`<h3>${t(c[2])}</h3><p>${t(c[3])}</p><button class="btn">${t(T.chiudi)}</button>`;$('sch').lastChild.onclick=()=>{fermaGuida();torna()};$('sch').classList.add('su');$('aiuto').style.opacity=0}
+function chiudi(){aperto=-1;$('sch').classList.remove('su')}
+function avvia(){dentro=true;pal.classList.add('dentro');arcoT=performance.now()}
+function scriviUI(){const s=S[k];$('nome').innerHTML=`<h3>${t(s.n)}</h3><p>${t(s.d)}</p>`;$('sera').textContent=t(notte?T.giorno:T.sera);$('guida').textContent=t(giro?T.ferma:T.guida);$('scegli').textContent=t(s.b?scelta===k?T.scelta:T.scegli:T.prenota);$('scegli').classList.toggle('pieno',scelta===k);if(solo!=null)$('scegli').hidden=!s.b;
+ pal.classList.toggle('sera',notte&&!s.fn);$('aiuto').textContent=t(k===0?T.aiutoP:notte?T.aiutoS:T.aiuto);$('aiuto').style.opacity=giro?0:1;
+ const m=$('tappe');[...m.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));const b=m.children[k];if(b)m.scrollTo({left:b.offsetLeft-m.clientWidth/2+40,behavior:'smooth'})}
+function piatta(){let i=pal.querySelector('.piatta');if(!i){i=new Image;i.className='piatta';$('gl').replaceWith(i)}i.src=`img/${file()}.jpg`;i.alt=t(S[k].n)}
+$('tappe').innerHTML=S.map((s,i)=>`<button ${s.s?'class="stacco"':''} data-i="${i}"><img src="img/${s.f}.jpg" alt=""></button>`).join('');
+$('tappe').onclick=e=>{const b=e.target.closest('button');if(b){fermaGuida();entra(+b.dataset.i)}};
+$('avanti').onclick=()=>{fermaGuida();entra(k+1)};$('entra').onclick=()=>{avvia();scriviUI()};$('indietro').onclick=()=>{fermaGuida();torna()};
+$('sera').onclick=()=>{if(trans)return;notte=!notte;if(S[k].fn)entra(k,null);else accendi();chiudi();scriviUI()};
+$('scegli').onclick=()=>{fermaGuida();if(solo!=null){if(S[k].b)parent.postMessage({capitelli:k},'*');return}if(S[k].b){scelta=scelta===k?-1:k;$('cam').value=scelta;prog();scriviUI()}else $('programma').scrollIntoView()};
+function fermaGuida(){if(giro){giro=0;scriviUI()}}
+async function guidata(){if(giro)return fermaGuida();const id=giro=Date.now();if(!dentro)avvia();scriviUI();const vivo=()=>giro===id;
+ await ATT(1800);for(let g=0;g<S.length&&vivo();g++){for(let i=0;i<Math.min(2,S[k].c.length)&&vivo();i++){if(notte&&S[k].fn)break;apri(i);await ATT(3600)}if(!vivo())break;if(g===S.length-1)break;const n=(k+1)%S.length,d=S[k].p.find(p=>p[2]===n)||S[k].p[0];chiudi();await entra(n,punto(A3,d[0]/100,d[1]/100));while(trans)await ATT(120);await ATT(1300)}
+ if(vivo()){giro=0;torna();scriviUI()}}
+$('guida').onclick=$('guida0').onclick=guidata;
+// tocco e trascinamento
+let tr=null,moss=0;
+pal.addEventListener('pointerdown',e=>{if(!dentro||e.target.closest('button,.sch'))return;fermaGuida();tr=[e.clientX,e.clientY,tp.x,tp.y];moss=0});
+addEventListener('pointermove',e=>{if(!ok3d||!A3)return;const r=pal.getBoundingClientRect(),v=vista(A3);
+ if(tr){const dx=e.clientX-tr[0],dy=e.clientY-tr[1];moss=Math.max(moss,Math.hypot(dx,dy));if(moss>6){tp.x=tr[2]-dx/v.w*2*v.hw;if(e.pointerType==='mouse')tp.y=tr[3]+dy/v.h*2*v.hh}}
+ if(e.pointerType==='mouse'){mus.x=lim((e.clientX-r.left)/r.width*2-1,-1,1);mus.y=lim(1-(e.clientY-r.top)/r.height*2,-1,1);
+  if(dentro&&!trans&&pal.contains(e.target)&&!e.target.closest('.ui button,.sch')){const n=performance.now();if(n-hov.t>40){hov.t=n;const c=cerca(e.clientX,e.clientY);if(c){hov.p=c[0];hov.v=1;if(acqua(c)&&Math.random()<.35)onda(c[0])}}}else hov.v=0}});
+const acqua=c=>A3.w[(Math.round(c[2]*255)*256+Math.round(c[1]*255))*2+1]>.5,onda=p=>{onde.push([p[0],p[2],(performance.now()-ora0)/1000]);if(onde.length>6)onde.shift()};
+for(const x of['pointerup','pointercancel'])addEventListener(x,e=>{if(tr&&moss<=6&&x==='pointerup'&&ok3d&&A3&&!trans){const c=cerca(e.clientX,e.clientY);if(c){if(acqua(c))onda(c[0]);else{chiudi();vai(c[0],S[k].z||.32)}$('aiuto').style.opacity=0}}tr=null});
+addEventListener('keydown',e=>{if(!dentro||/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='Escape'){fermaGuida();torna()}const r=pal.getBoundingClientRect();if(Math.abs(r.top)<innerHeight/2&&/^Arrow(Left|Right)$/.test(e.key)){fermaGuida();entra(k+(e.key==='ArrowRight'?1:-1))}});
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(pal);
+function disegna(s,c,q,ar,ac,nn){const v=vista(s);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,s.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,s.e);
+ gl.uniform1f(U.uA,s.a);gl.uniform3f(U.uC,c.x,c.y,c.t);gl.uniform2f(U.uP,q.x,q.y);gl.uniform2f(U.uS,1/v.hw,1/v.hh);gl.uniform1f(U.uN,nn);gl.uniform1f(U.uWa,s.n.startsWith('piscina')?1:0);
+ gl.uniform1f(U.uAr,ar);gl.uniform2f(U.uAc,ac[0],ac[1]);gl.uniform2f(U.uV,cv.width,cv.height);gl.uniform1f(U.uTm,(performance.now()-ora0)/1000);
+ const w=new Float32Array(18).fill(-99);onde.forEach((o,i)=>w.set(o,i*3));gl.uniform3fv(U.uR,w);
+ const l=new Float32Array(12),i=S.find(x=>x.f===s.n);i?.l.forEach((p,n)=>l.set(punto(s,p[0]/100,p[1]/100).map(z=>z*.93),n*3));gl.uniform3fv(U.uL,l);gl.uniform4fv(U.uLi,s===A3?luci:[0,0,0,0]);gl.uniform3fv(U.uH,hov.p);gl.uniform1f(U.uHv,s===A3?hov.s||0:0);gl.drawElements(gl.TRIANGLES,GN*GN*6,gl.UNSIGNED_SHORT,0)}
+let prima=0;
+function quadro(now){requestAnimationFrame(quadro);if(!vis||!A3)return;const dt=Math.min(.05,(now-prima)/1000);prima=now;const e=x=>rm?1:1-Math.exp(-dt*x),v=vista(A3);
+ const pr=Math.min(devicePixelRatio||1,1.75),W=Math.round(v.w*pr),H=Math.round(v.h*pr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+ let cx=mus.x*.055,cy=mus.y*.03,ct=.05,px=tp.x,py=tp.y;
+ if(!tr&&!mob()&&!passo){px+=mus.x*v.mx*.5;py+=mus.y*v.my*.85}
+ if(mob()&&!passo){cx=.05*Math.sin(now/2600);cy=.02*Math.sin(now/3700)}
+ if(passo){const p=passo.p,s=passo.s,g=panDi(p,s,v);cx=p[0]*s+mus.x*.05;cy=p[1]*s+mus.y*.03;ct=-p[2]*s;px=g.x+(tr||moss>6?tp.x*.6:0);py=g.y}
+ const mm=passo?1.15:1;px=lim(px,-v.mx*mm,v.mx*mm);py=lim(py,-v.my*mm,v.my*mm);tp.x=lim(tp.x,-v.mx,v.mx);tp.y=lim(tp.y,-v.my,v.my);
+ const a=e(trans?2.6:3.4);cam.x+=(cx-cam.x)*a;cam.y+=(cy-cam.y)*a;cam.t+=(ct-cam.t)*a;pan.x+=(px-pan.x)*a;pan.y+=(py-pan.y)*a;
+ nN+=((notte?1:0)-nN)*e(3);for(let i=0;i<4;i++)luci[i]+=(lon[i]-luci[i])*e(6);hov.s=(hov.s||0)+((trans||aperto>=0?0:hov.v)-(hov.s||0))*e(8);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const asp=v.w/v.h,K=2.6*Math.max(1,asp),fermo=Math.sqrt((Math.min(.27,asp*.36)-.02)/K);let ar=fermo,ac=[.5,mob()?.44:.42];
+ if(dentro){const x=lim((now-arcoT)/(rm?1:1500)),y=x*x*(3-2*x);ar=fermo+(1-fermo)*y;if(x>=1)ar=1}
+ disegna(A3,cam,pan,ar,ac,A3.n==='piscina_notte'?0:nN);
+ if(trans&&B3){const x=lim((now-trans.t0-(trans.c?350:0))/(rm?1:1350)),y=x<.5?2*x*x:1-(2-2*x)**2/2;let c=[.5,.42];if(trans.c){const q=proj(trans.c,cam,pan,v);c=[lim(q[0]/2+.5,.05,.95),lim(q[1]/2+.5,.1,.8)]}
+  const vb=vista(B3),cc=B3.n===S[trans.n].f?S[trans.n].c[0]:[30],qx=mob()?lim((cc[0]/100-.5)*B3.a,-vb.mx,vb.mx):0;
+  if(x>0){gl.clear(gl.DEPTH_BUFFER_BIT);disegna(B3,{x:0,y:0,t:.05*y},{x:qx,y:0},Math.min(.999,y),c,B3.n==='piscina_notte'?0:nN)}
+  if(x>=1)finisci()}
+ if(dentro&&!trans){const top=mob()?118:0,bot=mob()?78:0;for(const o of segni){const q=proj(o.p,cam,pan,v),x=(q[0]+1)/2*v.w,y=(1-q[1])/2*v.h,po=o.b.className.startsWith('porta'),m=po?(mob()?56:74):20,f=q[2]<.12||x<m||x>v.w-m||y<top+(po&&!mob()?96:24)||po&&aperto>=0||y>v.h-bot-(po&&!mob()?104:24)||o===segni[aperto]&&!po;o.b.classList.toggle('fuori',f);if(!f)o.b.style.transform=`translate(${x}px,${y}px)`}}
+}
+// PROGRAMMA
+let mot=0;const via=new Set(),aperte=new Set(),col=new Set(),ord=[-1,-1,-1];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,piu=(v,n)=>{const d=new Date(v+'T12:00');d.setDate(d.getDate()+n);return iso(d)},hm=m=>`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`,gg=v=>v?new Date(v+'T12:00').getDay():-1;
+$('da').min=iso(new Date());$('a').min=piu(iso(new Date()),1);
+const camera=()=>scelta<0?MOT[mot][2]:scelta;
+function righe(){const o=+$('ora').value,m=MOT[mot][0],da=$('da').value,a=$('a').value||da&&piu(da,1),r=[];
+ r.push({h:o,id:'arr',img:'piscina_giorno',f:1});r.push({h:o+15,id:'cam',img:S[camera()].f,f:1});
+ let x=o+45;if(m==='lavoro')r.push({h:x,id:'lav',img:'mansarda'});else{if(x<=1080){r.push({h:x,id:'soa',img:'castello'});x+=90}if(x<=1080&&m!=='vino')r.push({h:x,id:'pis',img:'piscina_notte'})}
+ const c=Math.max(m==='lavoro'?1170:1200,o+30);if(gg(da)===0)r.push({h:null,id:'chi',img:'sala_vini',f:1,k:1});else r.push({h:c,id:'cen',img:'sala_vini'});
+ r.push({h:m==='lavoro'?435:510,id:'col',img:'cornetto'});if(m==='lavoro')r.push({h:480,id:'out',img:'salacol',f:1});else r.push({h:660,id:'out',img:'salacol',f:1});
+ if(m==='vino')r.push({h:675,id:'can',img:'cantina_vetro'});if(m!=='lavoro'&&gg(a)!==1)r.push({h:m==='vino'?765:735,id:'pra',img:'terrazza'});return r}
+const lista=(a,l=L)=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+[' e ',' and ',' und '][l]+a.at(-1);
+const IMG=new Set();
+function prog(){$('orat').textContent=hm(+$('ora').value);$('per').innerHTML=MOT.map((m,i)=>`<button type="button" aria-pressed="${i===mot}" data-m="${i}">${t(m[1])}</button>`).join('');
+ $('righe').innerHTML=righe().map(r=>{const x=R[r.id],no=via.has(r.id),ap=aperte.has(r.id)&&!no;let n=t(x[1]||''),tit=t(x[0]),az=[],det='';
+  if(r.id==='cam'){tit=t(S[camera()].n);n=t(S[camera()].d)+(scelta<0?' '+t(A.cons):'');az.push(['v'+camera(),A.vedi])}
+  if(r.id==='cen'||r.id==='pra'){if(r.id==='cen')az.push(['a',A.piatti]);az.push(['v'+(r.id==='cen'?9:10),A.vediS])}
+  if(r.id==='col')az.push(['a',A.cosa]);
+  if(!r.f)az.push(['t',no?A.metti:A.togli]);if(no)az=az.slice(-1);
+  if(ap&&r.id==='col')det=`<div class="det cib">${C.map((c,i)=>`<button type="button" data-c="${i}" aria-pressed="${col.has(i)}"><img src="img/${c[0]}.jpg" alt=""><b>${t(c[1])}</b></button>`).join('')}</div>`;
+  if(ap&&r.id==='cen')det=`<div class="det menu">${M.map((m,i)=>`<div><h4>${t(m[0])}</h4>${m[1].map((p,j)=>`<button type="button" data-p="${i},${j}" aria-pressed="${ord[i]===j}">${t(p)}</button>`).join('')}</div>`).join('')}</div>`;
+  const nuova=!IMG.has(r.id);IMG.add(r.id);
+  return `<li class="riga ${no||r.k?'no':''}" data-r="${r.id}" ${nuova?'':'style="animation:none"'}><time>${r.h==null?'':hm(r.h)}</time><div class="car"><img src="img/${r.img}.jpg" alt=""><div><h3>${tit}</h3>${no?'':`<p>${n}</p>`}<div class="az">${az.map(z=>`<button type="button" data-z="${z[0]}">${t(z[1])}</button>`).join('')}</div></div>${det}</div></li>`}).join('');
+ for(const i of[...IMG])if(!righe().some(r=>r.id===i))IMG.delete(i);lettera()}
+$('per').onclick=e=>{const b=e.target.closest('button');if(b){mot=+b.dataset.m;prog()}};
+$('righe').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('li').dataset.r,z=b.dataset.z,sel=b.dataset.z?`[data-r=${r}] [data-z=${z}]`:b.dataset.c?`[data-c="${b.dataset.c}"]`:`[data-p="${b.dataset.p}"]`;
+ if(z==='t')via.has(r)?via.delete(r):via.add(r);else if(z==='a')aperte.has(r)?aperte.delete(r):aperte.add(r);else if(z?.[0]==='v'){fermaGuida();$('visita').scrollIntoView();entra(+z.slice(1));return}
+ else if(b.dataset.c){const c=+b.dataset.c;col.has(c)?col.delete(c):col.add(c)}else{const[i,j]=b.dataset.p.split(',').map(Number);ord[i]=ord[i]===j?-1:j}prog();document.querySelector(sel)?.focus({preventScroll:true})};
+function opzioni(){$('cam').innerHTML=`<option value="-1">${t(["Consigliata","Suggested","Empfohlen"])}</option>`+S.map((s,i)=>s.b?`<option value="${i}">${t(s.n)}</option>`:'').join('');$('cam').value=scelta}
+$('scelte').addEventListener('input',e=>{const i=e.target.id;if(i==='cam'){scelta=+$('cam').value;scriviUI()}if(i==='da'&&$('da').value){const v=$('da').value;$('a').min=piu(v,1);if(!$('a').value||$('a').value<=v)$('a').value=piu(v,1)}prog()});
+// RICHIESTA nella lingua dell'ospite e in italiano
+function scrivi(l){const n0=L;L=l;const x=(a,b,c)=>[a,b,c][l],da=$('da').value,a=$('a').value,o=$('osp').value,r=righe().filter(q=>!via.has(q.id)&&!q.k).map(q=>q.id),dt=v=>new Date(v+'T12:00').toLocaleDateString(['it-IT','en-GB','de-DE'][l],{weekday:'long',day:'numeric',month:'long'}),cm=t(S[camera()].n),h=hm(+$('ora').value),u=o==='1';
+ let s=x('Buongiorno,\n','Good morning,\n','Guten Tag,\n');
+ s+=x(`${u?'vorrei':'vorremmo'} un soggiorno per ${o} ${u?'persona':'persone'}`,`${u?'I':'we'} would like to stay, for ${o} ${u?'person':'people'}`,`${u?'ich möchte':'wir möchten'} einen Aufenthalt für ${o} ${u?'Person':'Personen'} anfragen`)+(da?x(`, da ${dt(da)} a ${dt(a)}`,`, from ${dt(da)} to ${dt(a)}`,`, von ${dt(da)} bis ${dt(a)}`):'')+x(`, con arrivo verso le ${h}.`,`, arriving at about ${h}.`,`, Ankunft gegen ${h} Uhr.`);
+ s+=x(`\nCamera preferita: ${cm}.`,`\nPreferred room: ${cm}.`,`\nWunschzimmer: ${cm}.`);
+ if(r.includes('cen')){const p=lista(ord.map((j,i)=>j<0?'':M[i][1][j][l]).filter(Boolean),l);s+=x('\nCena alla Locanda la prima sera','\nDinner at the Locanda on the first evening','\nAbendessen in der Locanda am ersten Abend')+(p?`: ${p}.`:'.')}
+ if(r.includes('col')&&col.size)s+=x('\nA colazione: ','\nFor breakfast: ','\nZum Frühstück: ')+lista([...col].sort((a,b)=>a-b).map(i=>C[i][1][l]),l)+'.';
+ const e=['pis','can','pra'].filter(i=>r.includes(i)).map(i=>R[i][0][l]);if(e.length)s+=x('\nCi interessano anche: ','\nAlso of interest: ','\nAußerdem interessant: ')+lista(e,l)+'.';
+ if(l===0&&n0)s+=`\nLingua dell’ospite: ${['','inglese','tedesco'][n0]}.`;
+ const nm=$('nomeo').value.trim();s+=x('\nGrazie','\nThank you','\nVielen Dank')+(nm?', '+nm:'');L=n0;return s}
+function lettera(){$('ti').textContent=scrivi(0);$('tl').textContent=L?scrivi(L):'';$('fl').hidden=!L;$('lett').classList.toggle('solo',!L);$('hi').textContent=t(T.arriva);$('rp').textContent=t(T.rp)}
+$('nomeo').oninput=lettera;
+$('invia').onclick=()=>$('esito').textContent=t($('da').value?T.demo:T.manca);
+$('condividi').onclick=async()=>{const q=new URLSearchParams({l:L,m:mot,o:$('ora').value,g:$('osp').value,c:scelta,d:$('da').value,a:$('a').value,v:[...via].join('.'),b:[...col].join('.'),p:ord.join('.')}),u=location.href.split('#')[0]+'#p?'+q;try{if(mob()&&navigator.share){await navigator.share({title:'Residenza ai Capitelli',url:u});return}await navigator.clipboard.writeText(u);$('esito').textContent=t(T.copiato)}catch(e){if(e.name!=='AbortError')$('esito').textContent=u}};
+function leggi(){if(!location.hash.startsWith('#p?'))return;const q=new URLSearchParams(location.hash.slice(3)),n=(k,a,b)=>{const v=parseInt(q.get(k));return v>=a&&v<=b?v:null};L=n('l',0,2)??0;mot=n('m',0,3)??0;$('ora').value=n('o',840,1170)??960;$('osp').value=n('g',1,4)??2;const c=n('c',0,S.length-1);scelta=c!=null&&S[c].b?c:-1;for(const[i,x]of[['da','d'],['a','a']])if(/^\d{4}-\d\d-\d\d$/.test(q.get(x)||''))$(i).value=q.get(x);
+ (q.get('v')||'').split('.').forEach(x=>Object.hasOwn(R,x)&&via.add(x));(q.get('b')||'').split('.').forEach(x=>x&&C[+x]&&col.add(+x));(q.get('p')||'').split('.').forEach((x,i)=>{if(i<3&&M[i][1][+x])ord[i]=+x});return 1}
+function lingua(l){L=l;document.documentElement.lang=['it','en','de'][l];document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(T[e.dataset.t]));$('lingue').innerHTML=['IT','EN','DE'].map((x,i)=>`<button aria-pressed="${i===l}" lang="${x.toLowerCase()}">${x}</button>`).join('');[...$('lingue').children].forEach((b,i)=>b.onclick=()=>lingua(i));[...$('tappe').children].forEach((b,i)=>b.setAttribute('aria-label',t(S[i].n)));opzioni();scriviUI();if(A3&&!trans)mettiSegni();if(aperto>=0)apri(aperto);prog()}
+const inv=solo==null&&leggi();if(solo!=null){document.documentElement.classList.add('solo');L=lim(parseInt(SOLO.get('l'))||0,0,2);notte=SOLO.get('n')==='1'}
+lingua(L);if(inv)$('programma').scrollIntoView();
+if(ok3d)carica(file(solo??0)).then(s=>{A3=s;if(solo!=null){k=solo;finisciSolo()}mettiSegni();requestAnimationFrame(quadro);for(const f of['cappa','orchidea','piscina_notte'])carica(f)}).catch(()=>{ok3d=false;piatta()});else{if(solo!=null){k=solo;avvia();scriviUI()}piatta()}
+function finisciSolo(){avvia();accendi();scriviUI()}
+
+}</script>
+</body>
+</html>
