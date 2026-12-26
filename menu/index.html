@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ai Capitelli, Soave: il menu da sfogliare</title><meta name="description" content="Locanda con ristorante e Residenza a Soave: cena, vini, camere e colazione in un menu da sfogliare."><meta name="robots" content="noindex"><meta name="theme-color" content="#e5a81f">
+<link rel="preload" href="f/cantata.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="f/mont400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Cantata;src:url(f/cantata.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mont;src:url(f/mont400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Mont;src:url(f/mont500.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--s:#e5a81f;--n:#1d1e22;--c:#fdfdfb;--g:#d9d7d1}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:400 16px/1.45 Mont,Montserrat,Arial,sans-serif;color:var(--n);background:var(--s);-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}a{color:inherit}
+h1,h2,h3{font:400 1em/1.12 Cantata,Georgia,serif;text-wrap:balance}:focus-visible{outline:3px solid var(--n);outline-offset:3px}
+/* tovaglia: trama di lino e luce dall'alto a sinistra */
+#tav{position:fixed;inset:0;background:radial-gradient(120% 110% at 22% 8%,#ffd76a66,#0000 55%),radial-gradient(130% 120% at 50% 45%,#0000 55%,#6b430040),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 .5h3M3 3.5h3' stroke='%237a4d00' stroke-opacity='.16'/%3E%3Cpath d='M.5 3v3M3.5 0v3' stroke='%23fff' stroke-opacity='.17'/%3E%3C/svg%3E") var(--s)}
+header{position:fixed;z-index:60;inset:0 0 auto;display:flex;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+.lg{padding:9px 18px 8px;background:var(--c)}.lg img{display:block;height:36px;width:auto}
+.bar{display:flex;background:var(--c)}.bar button{min-height:46px;min-width:42px;padding:0 9px;font-size:15px;font-weight:500}.bar .c button{padding:0 16px;border-left:1px solid var(--g)}.bar .c .ch{background:var(--n);color:#fff}
+.lin [aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#libro{position:fixed;cursor:grab;touch-action:none;will-change:transform}
+.pila{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,#fff 0 1px,#c9c5bb 1px 2px);box-shadow:0 14px 34px #4a2e0066}
+.fg{position:absolute;top:0;height:100%;transform-origin:0 50%;visibility:hidden}.fg.v{visibility:visible}.fg.m{will-change:transform}
+.fc{position:absolute;inset:0;display:none}.fc.v{display:block}.fc.r{transform:scaleX(-1)}
+.pg{position:absolute;inset:0;overflow:hidden;background:var(--c);font-size:var(--u)}
+.dx .pg:after,.sx .pg:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0003,#0000 5%)}.sx .pg:after{background:linear-gradient(270deg,#0002,#0000 5%)}
+.om{position:absolute;inset:0;background:#120c00;opacity:0;pointer-events:none}
+.in{position:absolute;inset:0;padding:1.5em 2em 3em;display:flex;flex-direction:column;overflow:hidden auto;scrollbar-width:thin;touch-action:pan-y}
+.scura{background:var(--n);color:#fff}
+.in>*{flex:none}h2{font-size:2.15em}.in h3{font-size:1.42em;margin:.85em 0 .25em}.in p{text-wrap:pretty}.p2{margin-top:.45em}
+.ft{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cap{position:absolute;left:0;bottom:0;max-width:86%;background:var(--c);padding:1em 1.6em 1em 2em}.cap p{margin-top:.35em}.cap h2{font-size:1.75em}
+.sx .cap{bottom:62px}.scura .cap,.cap.sc{background:var(--n);color:#fff}
+/* piatti da segnare, come con un evidenziatore */
+.pi{display:block;width:100%;text-align:left;padding:.36em 0;line-height:1.35;min-height:2.1em}.pi span{background:linear-gradient(var(--s),var(--s)) 0 60%/0 82% no-repeat;transition:background-size .32s ease-out;padding:.1em .15em;margin-left:-.15em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pi[aria-pressed=true] span{background-size:100% 82%}@media(hover:hover){.pi:hover span{background-size:100% 6%;background-position:0 98%}.pi[aria-pressed=true]:hover span{background-size:100% 82%;background-position:0 60%}}
+.ri{display:flex;justify-content:space-between;gap:1em;padding:.5em 0;border-bottom:1px solid #ffffff2e}.chiara .ri{border-color:var(--g)}.ri b{font-weight:500;text-align:right}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.3em 1.1em;background:var(--n);color:#fff;font-weight:500;text-decoration:none;text-align:center;line-height:1.2}.scura .bt,.bt.o{background:var(--s);color:var(--n)}.az{display:flex;flex-wrap:wrap;gap:.6em 1.4em;align-items:center;margin-top:1.1em}.az a:not(.bt){display:inline-flex;align-items:center;min-height:40px;text-underline-offset:4px}
+/* camere */
+.ca{border-bottom:1px solid var(--g)}.ca>button{display:flex;justify-content:space-between;align-items:center;gap:.6em;width:100%;min-height:2.9em;text-align:left;font:400 1.22em/1.15 Cantata,Georgia,serif}.ca .si{font:500 .72em/1 Mont,sans-serif;background:var(--s);padding:.45em .6em;white-space:nowrap}
+.ca div{display:none;padding:0 0 .9em}.ca.a div{display:block}.ca .bt{margin-top:.7em}.ca .bt[aria-pressed=true]{background:var(--s);color:var(--n)}.ca.a>button{min-height:2.3em}
+#fcam img{transition:opacity .3s}
+/* colazione */
+.lino{background:#ece9e2}.gr{position:absolute;inset:5.6em 1.6em 3.2em;display:grid;grid-template:1fr 1fr/1fr 1fr;gap:.9em;place-items:center}.pt{position:relative;border-radius:50%;background:#fff;padding:.45em;aspect-ratio:1;height:var(--pt);box-shadow:0 .5em 1.2em #3a2d1430}.pt img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;pointer-events:none}.pt span{position:absolute;left:50%;bottom:-.25em;transform:translateX(-50%);background:#fff;padding:.18em .7em;font-weight:500;white-space:nowrap}.pt:after{content:"";position:absolute;inset:0;border-radius:50%;border:.42em solid var(--s);opacity:0;transition:opacity .2s}.pt[aria-pressed=true]:after{opacity:1}.pt[aria-pressed=true] span{background:var(--s);z-index:1}
+.map{position:absolute;bottom:2.4em;pointer-events:none}
+/* copertina */
+.ta{position:absolute;inset:0;pointer-events:none}.cop{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1em;color:#fff}.cop img{width:min(62%,17em);filter:brightness(0) invert(1)}
+.ind{position:absolute;left:12%;right:12%;bottom:0;color:#fff}.ind div{display:grid;grid-template-columns:1fr 1fr;gap:0 2em}.ind button{text-align:left;min-height:42px;border-bottom:1px solid #ffffff38}
+/* richiesta */
+form{display:grid;grid-template-columns:1fr 1fr;gap:.7em 1em;margin-top:.9em}label{display:block;min-width:0;font-weight:500;font-size:.94em}label.l{grid-column:1/-1}label input:not([type=checkbox]),label select,label textarea{display:block;width:100%;min-width:0;min-height:42px;margin-top:.2em;border:1px solid #8b8880;border-radius:0;background:#fff;padding:.3em .6em;font-weight:400;font-size:max(16px,1em);user-select:text;-webkit-user-select:text}.ck{display:flex;align-items:center;gap:.6em;min-height:40px}.ck input{width:22px;height:22px;accent-color:var(--n)}
+.lett{white-space:pre-line;margin-top:1em;line-height:1.6;user-select:text;-webkit-user-select:text}.lett+.p2{border-top:1px solid var(--g);padding-top:.8em;margin-top:1.2em;font-weight:500}.es{font-weight:500;min-height:1.4em;margin-top:.7em}
+.nota{font-size:.86em;margin-top:1em}
+/* angoli da girare e linguette */
+.an{position:absolute;bottom:0;width:58px;height:58px;z-index:2}.an:before{content:"";position:absolute;inset:0;background:linear-gradient(315deg,#0000 49.5%,#0004 50%,#e9e6de 53%,#fff 72%);filter:drop-shadow(-2px -2px 3px #0003)}.an{background:none}.an.a{right:0}.an.i{left:0;transform:scaleX(-1)}.an:before{transition:transform .2s;transform-origin:100% 100%}@media(hover:hover){.an:hover:before{transform:scale(1.25)}}
+.an svg{position:absolute;left:14px;top:14px;width:18px;height:18px;z-index:1}
+.li{position:absolute;width:0;height:0;visibility:hidden}.li.v{visibility:visible}.li button{position:absolute;top:0;width:36px;height:var(--lh);background:var(--c);display:grid;place-items:center;font-size:var(--lf);font-weight:500;box-shadow:1px 3px 7px #4a2e0050;border-left:1px solid var(--g)}.li span{writing-mode:vertical-rl;white-space:nowrap}.li .on{background:var(--n);color:#fff}
+#tel{display:none}dialog{border:0;padding:30px;max-width:min(430px,100vw);width:100%;margin:auto;background:var(--c);color:var(--n)}dialog::backdrop{background:#1d1e22b0}dialog h2{font-size:28px;margin-bottom:12px}dialog a{display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--g);font-weight:500}dialog .bt{margin-top:18px}
+@media(max-width:860px) and (orientation:portrait){
+.lg{padding:7px 12px}.lg img{height:32px}.bar .c{display:none}.bar button{min-width:40px}
+#tel{display:flex;position:fixed;z-index:60;inset:auto 0 0;background:var(--c);padding-bottom:env(safe-area-inset-bottom)}#tel button{flex:1;min-height:52px;font-weight:500;font-size:15px;border-left:1px solid var(--g)}#tel .ch{background:var(--n);color:#fff}
+.in{padding:1.2em 1.2em max(3.6em,66px)}h2{font-size:1.85em}.in h3{margin-top:.7em}.cap{padding:.9em 1.2em;max-width:calc(100% - 62px);bottom:62px}.li button{width:32px}.gr{grid-template:repeat(4,1fr)/1fr 1fr;inset:5.6em .8em 62px;gap:.7em}
+#fcam{position:relative;flex:none;height:29%;margin:-1.2em -1.2em .8em}.fr{flex:none}.map{position:static;width:112%;margin:.6em -6% 0}.ind div{gap:0 1.2em}form{gap:.6em .8em}}
+.basso .nota,.basso .li,.basso .cop p{display:none}.basso .cop{gap:.5em}.basso .cop img{width:9em}.basso .ind div{grid-template-columns:1fr 1fr 1fr}.basso .ind{left:8%;right:8%}.basso .in{padding-bottom:66px}.basso .sx .cap{bottom:0;padding-left:64px}.basso .cap{padding:.6em 1.2em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div id="tav"></div>
+<header><a class="lg" href="#copertina"><img src="logo.png" alt="Ai Capitelli" width="119" height="36"></a><div class="bar"><div class="lin"><button>IT</button><button>EN</button><button>DE</button></div><div class="c"></div></div></header>
+<main id="libro"></main><nav id="tel"></nav><dialog id="sch"></dialog>
+<script type="module" src="app.js?v=0694aa04"></script></body></html>
