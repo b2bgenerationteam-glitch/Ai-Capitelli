@@ -1,0 +1,1 @@
+var s=16.7,m=()=>new Promise(e=>{let t=[],r=0,n=a=>{if(r&&t.push(a-r),r=a,t.length<14)return requestAnimationFrame(n);t.sort((i,o)=>i-o),s=Math.min(40,Math.max(7,t[5])),e(s)};requestAnimationFrame(n)}),u=()=>{let e=0,t=0,r=0;return n=>{if(n>250||r++<12||(e+=n,++t<40))return!1;let a=e/t;return e=t=0,a>Math.max(23,s*1.45)}};export{m as a,u as b};
