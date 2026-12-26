@@ -11,7 +11,7 @@
 <style>
 :root{--fondo:#fff;--testo:#2a2a2a;--accento:#b69757;--lato:clamp(20px,3.4vw,56px);--testa:78px;--barra:0px;--serif:"Cantata One",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--testa)}html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--testa)}
 body{background:var(--fondo);color:var(--testo);font:400 18px/1.6 Montserrat,Arial,sans-serif;overflow-x:clip}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}img,canvas{display:block}picture{display:contents}ul{list-style:none}
 :focus-visible{outline:3px solid var(--testo);outline-offset:3px}
@@ -33,7 +33,7 @@ dl>div{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:16px;padding:13
 /* apertura */
 #muovi{align-self:flex-start;margin-top:22px}[hidden]{display:none!important}.apre{position:relative}
 .bin{position:absolute;inset:0;z-index:0;pointer-events:none}.scena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.scena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}.scena img{position:absolute;height:112%;width:auto;top:13%;left:83.5%;transform:translateX(-50%);transition:opacity .9s}.vivo .scena canvas{opacity:1}.vivo .scena img{opacity:0}
+.scena canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.scena img{position:absolute;height:112%;width:auto;top:13%;left:83.5%;transform:translateX(-50%);transition:opacity .9s}.vivo .scena canvas{opacity:1}.vivo .scena img{opacity:0}
 .atto{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:var(--testa) var(--lato) 0;display:flex;flex-direction:column;justify-content:flex-end}
 .uno{padding-bottom:clamp(24px,4.5vh,52px)}.uno .sotto{max-width:25em;margin-top:clamp(14px,2.4vh,28px);font-size:20px}.uno .az{margin-top:20px}.casa .tit{font-size:clamp(3.5rem,9vw,8rem)}
 .casa{justify-content:center}.dati{display:flex;gap:14px 46px;margin-top:26px;font-size:20px}.dati b,.dati span,.dati a{display:block;font-weight:400}.dati b{font-weight:500}.des{align-items:flex-end}.des .in{width:max-content}.des .dati{justify-content:flex-end;margin-right:clamp(0px,1vw,20px)}
@@ -42,9 +42,9 @@ dl>div{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:16px;padding:13
 .volo{position:relative;isolation:isolate;padding:0 var(--lato);background:var(--cielo,#fff)}.cielo{display:none}
 .volo article{padding-top:70px}.volo .fermo{width:calc(100% + 2*var(--lato));margin:18px calc(-1*var(--lato)) 0;height:auto}.info{padding-top:18px;max-width:30em}.dist{font-weight:500;margin-top:8px}.info .az{margin-top:18px}.av{display:inline-block;padding:12px 0;margin-top:8px;font-weight:500}.volo article{scroll-margin-top:calc(-1*var(--testa))}
 .volo.d3 .bin{z-index:1}.volo.d3:not(.ok) .cielo{background:#fff url(soave/soave.webp) 60% 60%/min(100%,1100px) no-repeat}.volo.d3 .cielo{display:block;position:sticky;top:0;height:100vh}.volo.d3 article:last-child .alto{z-index:2}.volo.d3 canvas{width:100%;height:100%}
-.volo.d3 article{height:135vh;padding:0;display:flex;flex-direction:column;justify-content:space-between}.volo.d3 .fermo{display:none}
+.volo.d3 article{height:120vh;padding:0;display:flex;flex-direction:column;justify-content:space-between}.volo.d3 .fermo{display:none}
 .volo.d3 .alto{position:sticky;top:calc(var(--testa) + 2.2vh);z-index:2;transition:color .5s}.volo.d3 .info{position:sticky;bottom:4.5vh;z-index:2;background:var(--fondo);padding:24px 28px 14px;width:min(500px,42vw);font-size:19px}
-.volo.notte .alto{color:#fff}
+.volo.d3 article:last-of-type{height:170vh}.volo.notte .alto{color:#fff}.volo.d3 article>.alto{position:fixed;left:var(--lato)}.volo.d3 article>.info{position:fixed;left:var(--lato)}.volo.d3 article>.alto,.volo.d3 article>.info{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,color .5s}.volo.d3.dentro .qui>.alto,.volo.d3.dentro .qui>.info{opacity:1;visibility:visible}
 /* Residenza */
 .intro{padding:clamp(80px,11vw,170px) var(--lato) clamp(50px,6vw,90px)}.intro .due{margin-top:clamp(34px,4vw,60px)}
 .salti{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:clamp(34px,4vw,56px)}.salti a{padding:9px 0}
@@ -73,7 +73,7 @@ input,select,textarea{width:100%;min-width:0;min-height:56px;border:1px solid #6
 footer{padding:clamp(70px,8vw,120px) var(--lato) calc(40px + var(--barra));background:var(--testo);color:#fff}footer .due{margin:clamp(34px,4vw,60px) 0}address{font-style:normal;font-size:20px}address h3{margin-bottom:14px}address p{padding:4px 0}address a{display:inline-block;padding:4px 18px 4px 0}.nota{font-size:16px;color:#e6e6e6;margin-top:10px;max-width:60em}footer :focus-visible{outline-color:#fff}
 dialog{border:0;margin:auto;color:var(--testo);width:min(460px,calc(100vw - 32px));background:var(--fondo)}dialog::backdrop{background:#000a}dialog h2{font:400 28px/1.1 var(--serif);padding:26px 26px 14px}.sc a,.sc p{display:block;padding:15px 26px;border-top:1px solid #ddd;text-decoration:none}.sc a:hover{background:#f3f3f3}.sc a b{font-weight:500;display:block}[data-chiudi]{width:100%;min-height:54px;background:var(--testo);color:#fff}
 #menu{width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto}#menu nav{padding:min(8vh,80px) var(--lato) 24px}#menu nav a{display:block;font:400 clamp(2.6rem,min(9vw,12.2vh),7.4rem)/1.02 var(--serif);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;width:fit-content}#menu nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.08em}#menu [data-chiudi]{position:fixed;top:14px;right:var(--lato);width:auto;padding:0 24px}
-#scelte{position:fixed;right:var(--lato);bottom:26px;z-index:21;display:flex;align-items:center;gap:14px;min-height:58px;padding:0 10px 0 22px;background:var(--testo);color:#fff;border:1px solid #fff;text-decoration:none;font-weight:500}#scelte b{display:grid;place-items:center;min-width:38px;height:38px;background:var(--accento);color:#1c1608;font-weight:500}.pl img{will-change:transform}
+#scelte{position:fixed;right:var(--lato);bottom:26px;z-index:21;display:flex;align-items:center;gap:14px;min-height:58px;padding:0 10px 0 22px;background:var(--testo);color:#fff;border:1px solid #fff;text-decoration:none;font-weight:500}#scelte b{display:grid;place-items:center;min-width:38px;height:38px;background:var(--accento);color:#1c1608;font-weight:500}@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes sali{from{transform:translateY(-10%)}to{transform:none}}@keyframes nastro{to{transform:translateX(-30%)}}.pl{view-timeline:--f}.pl img{animation:sali linear both;animation-timeline:--f}.nastro{view-timeline:--n}.nastro div{animation:nastro linear both;animation-timeline:--n}}}
 @media(min-width:1400px){.vie{display:flex;gap:24px;margin-right:auto;margin-left:14px;order:0}.testa .lin{order:1}.testa .cta{order:2}.testa .lg{margin-right:0}.apm{display:none}}
 #oltre{position:fixed;inset:0;z-index:40;background:#fff}#oltre iframe{width:100%;height:100%;border:0;display:block}#oltre button{position:absolute;left:50%;translate:-50%;top:14px;white-space:nowrap;box-shadow:0 6px 20px #0005}#oltre.paese button{top:auto;bottom:90px}
 @media(max-width:1080px) and (min-width:861px){.testa{gap:14px}.cta>button{padding:0 13px;font-size:15px}}
@@ -87,7 +87,7 @@ dialog{border:0;margin:auto;color:var(--testo);width:min(460px,calc(100vw - 32px
 .sale{display:block}.sale figure{margin:0 0 44px}.sale .b{margin-left:22vw}.sale .d{margin-right:22vw}.piatti{grid-template-columns:1fr 1fr}.liste{grid-template-columns:1fr}
 .pieno-s{height:72svh}
 .tre .scena{position:sticky}.tre .uno{min-height:165svh}
-.volo.d3{padding-bottom:0}.volo.d3 article{height:125vh}.volo.d3 .info{width:auto;max-width:none;bottom:calc(var(--barra) + 12px);padding:16px 18px 6px;font-size:18px;line-height:1.45;margin:0 -8px}.volo.d3 .info .az{margin-top:12px;gap:8px}.volo.d3 .info .btn{flex:1 1 auto;padding:8px 12px}.volo.d3 .info .av{margin-top:0}.volo.d3 .info:not(:has(.av)){padding-bottom:16px}input,select{padding:10px}.volo.d3:not(.ok) .cielo{background-image:url(soave/soave-t.webp);background-size:100%}
+.volo.d3{padding-bottom:0}.volo.d3 article{height:118vh}.volo.d3 article>.info{right:var(--lato);width:auto;max-width:none;bottom:calc(var(--barra) + 12px);padding:16px 18px 6px;font-size:18px;line-height:1.45;margin:0 -8px}.volo.d3 .info .az{margin-top:12px;gap:8px}.volo.d3 .info .btn{flex:1 1 auto;padding:8px 12px}.volo.d3 .info .av{margin-top:0}.volo.d3 .info:not(:has(.av)){padding-bottom:16px}input,select{padding:10px}.volo.d3:not(.ok) .cielo{background-image:url(soave/soave-t.webp);background-size:100%}
 .stanze.d3{grid-template-columns:minmax(0,1fr)}.stanze.d3 .vista{grid-column:1;grid-row:auto;top:var(--testa);height:44svh;z-index:1}.stanze.d3 article{min-height:62svh;padding:26px var(--lato) 40px;align-items:flex-start;scroll-margin-top:44svh}.stanze.d3 .testo{width:100%}
 .testo .btn{flex:1 1 100%}.lett{padding-left:18px}.apm{font-size:16px;gap:8px}#scelte{left:0;right:0;bottom:var(--barra0);justify-content:space-between;min-height:54px;padding-left:20px;border-width:1px 0 0}.scelto{--barra:calc(114px + env(safe-area-inset-bottom))}
 }
@@ -126,6 +126,6 @@ dialog{border:0;margin:auto;color:var(--testo);width:min(460px,calc(100vw - 32px
 <dialog class="sc" id="strada"><h2><span data-i="1" >Indicazioni</span></h2><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Residenza+Ai+Capitelli,+Via+Covergnino+15,+Soave+VR"><b>Residenza</b>Via Covergnino 15, Soave</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Locanda+Ai+Capitelli,+Via+Monti+2,+Soave+VR"><b>Locanda</b>Via Monti 2, Soave</a><button data-chiudi><span data-i="135" >Chiudi</span></button></dialog>
 <a id="scelte" href="#richiesta" hidden><span data-i="142" >La vostra richiesta</span><b aria-hidden="true">0</b></a>
 <div id="oltre" hidden><iframe title="3D"></iframe><button class="btn"><span data-i="143" >Torna alla pagina</span></button></div>
-<script type="module" src="js/6/main.js"></script>
+<script type="module" src="js/7/main.js"></script>
 </body>
 </html>
